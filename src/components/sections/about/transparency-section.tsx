@@ -1,5 +1,9 @@
+import Image from "next/image";
+
+import { TrackedYouTubeLink } from "@/components/analytics/tracked-youtube-link";
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
+import { youtubeInterview } from "@/config/site";
 import { transparencyItems } from "@/config/about";
 
 import styles from "./transparency-section.module.css";
@@ -33,6 +37,21 @@ export function TransparencySection() {
           Posso offrire ascolto, domande, strumenti e uno spazio concreto in cui
           lavorare su ciò che dipende da te.
         </p>
+        <TrackedYouTubeLink className={styles.interview} placement="about">
+          <Image
+            src="/images/moreno/intervista-youtube.jpg"
+            width={480}
+            height={360}
+            alt=""
+            loading="lazy"
+            sizes="(max-width: 560px) 85vw, 22rem"
+            className={styles.interviewImage}
+          />
+          <span>
+            <span className={styles.interviewTitle}>{youtubeInterview.title}</span>
+            <span className={styles.interviewHint}>Guarda su YouTube · si apre in una nuova scheda</span>
+          </span>
+        </TrackedYouTubeLink>
       </div>
     </Container>
   );
