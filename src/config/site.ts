@@ -1,6 +1,12 @@
 const siteUrl = "https://morenofunari.it";
 const instagramUrl = "https://www.instagram.com/morenofunari.coach/";
 
+export const youtubeChannelUrl = "https://www.youtube.com/@MorenoFunari";
+export const youtubeInterview = {
+  href: "https://youtu.be/X1iB0RY0neY",
+  title: "Cosa fa davvero un mental coach (e cosa non fa) | Intervista a Moreno Funari",
+} as const;
+
 export const siteConfig = {
   name: "Moreno Funari | Mental Coach",
   shortName: "Moreno Funari",
@@ -21,6 +27,11 @@ export const siteConfig = {
       label: "Instagram",
       ariaLabel: "Instagram di Moreno Funari",
       href: instagramUrl,
+    },
+    {
+      label: "YouTube",
+      ariaLabel: "YouTube di Moreno Funari",
+      href: youtubeChannelUrl,
     },
   ],
   mainNavigation: [

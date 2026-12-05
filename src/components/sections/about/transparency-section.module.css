@@ -77,3 +77,34 @@
     padding: var(--space-xl);
   }
 }
+
+
+.interview {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: var(--space-md);
+  width: fit-content;
+  max-width: 100%;
+  color: var(--color-primary-strong);
+}
+
+.interviewImage {
+  width: min(100%, 22rem);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+}
+
+.interviewTitle,
+.interviewHint {
+  display: block;
+}
+
+.interviewTitle {
+  font-weight: var(--font-weight-semibold);
+}
+
+.interviewHint {
+  font-size: var(--font-size-label);
+}

@@ -60,6 +60,10 @@
   text-decoration-color: var(--color-text-on-dark-subtle);
 }
 
+.socialIconLink {
+  gap: var(--space-xs);
+}
+
 .link:hover {
   color: var(--footer-link-accent);
   text-decoration-color: currentColor;

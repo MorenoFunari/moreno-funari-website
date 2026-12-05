@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { AnalyticsPreferencesButton } from "@/components/analytics/analytics-preferences-button";
+import { TrackedYouTubeLink } from "@/components/analytics/tracked-youtube-link";
 import { Container } from "@/components/ui/container";
 import { siteConfig } from "@/config/site";
 
@@ -69,15 +70,29 @@ export function SiteFooter() {
               <ul className={styles.list}>
                 {siteConfig.socialLinks.map((item) => (
                   <li key={item.href}>
-                    <a
-                      aria-label={`${item.ariaLabel}, si apre in una nuova scheda`}
-                      className={styles.link}
-                      href={item.href}
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      {item.label}
-                    </a>
+                    {item.label === "YouTube" ? (
+                      <TrackedYouTubeLink
+                        className={`${styles.link} ${styles.socialIconLink}`}
+                        placement="footer"
+                        aria-label={`${item.ariaLabel}, si apre in una nuova scheda`}
+                      >
+                        <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none">
+                          <rect x="2" y="5" width="20" height="14" rx="4" stroke="currentColor" strokeWidth="2" />
+                          <path d="M10 9v6l5-3z" fill="currentColor" />
+                        </svg>
+                        {item.label}
+                      </TrackedYouTubeLink>
+                    ) : (
+                      <a
+                        aria-label={`${item.ariaLabel}, si apre in una nuova scheda`}
+                        className={styles.link}
+                        href={item.href}
+                        rel="noopener noreferrer"
+                        target="_blank"
+                      >
+                        {item.label}
+                      </a>
+                    )}
                   </li>
                 ))}
               </ul>
