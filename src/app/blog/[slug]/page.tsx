@@ -37,6 +37,8 @@ const leadMagnetPlacements = {
 } as const;
 
 const articleTitles: Partial<Record<string, string>> = {
+  "primo-incontro-mental-coach":
+    "Primo incontro con un mental coach: come funziona | Moreno Funari",
   "quando-hai-troppe-cose-in-testa-5-azioni-per-ritrovare-lucidita":
     "Troppe cose in testa? 5 azioni per ritrovare lucidità",
   "quando-ti-senti-bloccato-non-devi-cambiare-tutto":

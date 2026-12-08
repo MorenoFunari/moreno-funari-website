@@ -2,6 +2,8 @@ import Link from "next/link";
 import type { MDXComponents } from "mdx/types";
 import type { ComponentPropsWithoutRef } from "react";
 
+import { ButtonLink } from "@/components/ui/button-link";
+
 import { Callout } from "./callout";
 import styles from "./mdx-content.module.css";
 import { ReflectionPrompt } from "./reflection-prompt";
@@ -47,6 +49,7 @@ export const mdxComponents = {
   pre: (props: ComponentPropsWithoutRef<"pre">) => (
     <pre className={styles.pre} {...props} />
   ),
+  ButtonLink,
   Callout,
   ReflectionPrompt,
 } satisfies MDXComponents;
