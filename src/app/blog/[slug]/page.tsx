@@ -37,6 +37,8 @@ const leadMagnetPlacements = {
 } as const;
 
 const articleTitles: Partial<Record<string, string>> = {
+  "dire-si-quando-vorresti-dire-no":
+    "Perché dici sì quando vorresti dire no | Moreno Funari",
   "primo-incontro-mental-coach":
     "Primo incontro con un mental coach: come funziona | Moreno Funari",
   "quando-hai-troppe-cose-in-testa-5-azioni-per-ritrovare-lucidita":
