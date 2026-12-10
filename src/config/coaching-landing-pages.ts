@@ -56,7 +56,7 @@ export type CoachingLandingPage = {
   exercise: {
     title: string;
     description: string;
-    steps: string[];
+    steps: (string | ContextualLink)[];
   };
   articles: {
     title: string;
@@ -869,7 +869,12 @@ export const coachingLandingPages = {
       steps: [
         "Scrivi in poche righe cosa sta succedendo e da quanto tempo pesa.",
         "Indica cosa hai già provato e quale parte continua a tenerti fermo.",
-        "Nel primo confronto chiarisci il tema e ciò che vorresti osservare o cambiare.",
+        {
+          before: "Nel ",
+          label: "primo confronto",
+          href: "/blog/primo-incontro-mental-coach",
+          after: " chiarisci il tema e ciò che vorresti osservare o cambiare.",
+        },
         "Valuta con calma modalità, confini e un primo passo concreto.",
       ],
     },

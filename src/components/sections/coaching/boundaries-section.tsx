@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
 
@@ -19,8 +21,10 @@ export function BoundariesSection() {
         </div>
         <div className={styles.copy}>
           <p>
-            Il coaching non è psicoterapia, non formula diagnosi e non
-            sostituisce cure mediche, psicologiche o psichiatriche.
+            <Link href="/blog/mental-coach-e-psicologo-qual-e-la-differenza">
+              Il coaching non è psicoterapia
+            </Link>
+            {", non formula diagnosi e non sostituisce cure mediche, psicologiche o psichiatriche."}
           </p>
           <p>
             Quando una situazione riguarda sofferenza psicologica, salute

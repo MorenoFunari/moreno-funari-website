@@ -151,9 +151,13 @@ export function CoachingLandingPage({
           />
           <ol className={styles.stepGrid}>
             {page.exercise.steps.map((step, index) => (
-              <li className={styles.stepCard} key={step}>
+              <li className={styles.stepCard} key={typeof step === "string" ? step : step.href}>
                 <span className={styles.stepNumber}>{index + 1}</span>
-                <p>{step}</p>
+                <p>
+                  {typeof step === "string" ? step : (
+                    <>{step.before}<Link href={step.href}>{step.label}</Link>{step.after}</>
+                  )}
+                </p>
               </li>
             ))}
           </ol>

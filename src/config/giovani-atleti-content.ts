@@ -65,7 +65,11 @@ export const athleteSections = [
       },
       {
         "type": "paragraph",
-        "text": "Se le difficoltà vanno oltre lo sport e toccano sonno, alimentazione, umore, scuola o relazioni in modo persistente, il primo riferimento è il pediatra, il medico o uno psicologo. Il Mental Coaching non tratta ansia clinica, depressione o disturbi psicologici. Se dalla tua richiesta emerge questa esigenza, te lo dico con chiarezza."
+        "text": "Se le difficoltà vanno oltre lo sport e toccano sonno, alimentazione, umore, scuola o relazioni in modo persistente, il primo riferimento è il pediatra, il medico o uno psicologo. Il Mental Coaching non tratta ansia clinica, depressione o disturbi psicologici. Se dalla tua richiesta emerge questa esigenza, te lo dico con chiarezza.",
+        "link": {
+          "label": "Il Mental Coaching non tratta ansia clinica, depressione o disturbi psicologici",
+          "href": "/blog/mental-coach-e-psicologo-qual-e-la-differenza"
+        }
       }
     ]
   },

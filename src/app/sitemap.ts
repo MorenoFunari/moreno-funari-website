@@ -34,7 +34,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
   const blogEntries = posts.map((post) => ({
     url: toAbsoluteUrl(`/blog/${post.slug}`),
-    lastModified: editorialDateToIso(post.updatedAt ?? post.publishedAt),
+    ...(post.updatedAt ? { lastModified: editorialDateToIso(post.updatedAt) } : {}),
   }));
 
   return [...staticEntries, ...blogEntries];

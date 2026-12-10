@@ -21,11 +21,23 @@ export const metadata: Metadata = {
   twitter: { ...base.twitter, card: "summary_large_image", images: [toAbsoluteUrl(`${athletePath}/opengraph-image`)] },
 };
 
-type Block = { readonly type: string; readonly text?: string; readonly items?: readonly string[] };
+type Block = {
+  readonly type: string;
+  readonly text?: string;
+  readonly items?: readonly string[];
+  readonly link?: { readonly label: string; readonly href: string };
+};
 function Blocks({ blocks, cards = false }: { blocks: readonly Block[]; cards?: boolean }) {
   return <div className={styles.copy}>{blocks.map((b, i) => {
     if (b.type === "heading") return <h3 key={i}>{b.text}</h3>;
     if (b.items) { const Tag = b.type === "ordered" ? "ol" : "ul"; return <Tag key={i} className={cards ? styles.cards : styles.list}>{b.items.map(t => <li key={t}>{t}</li>)}</Tag>; }
+    if (b.link && b.text) {
+      const { label, href } = b.link;
+      const [before, after] = b.text.split(label);
+      if (after !== undefined) {
+        return <p key={i}>{before}<Link href={href}>{label}</Link>{after}</p>;
+      }
+    }
     return <p key={i}>{b.text}</p>;
   })}</div>;
 }
