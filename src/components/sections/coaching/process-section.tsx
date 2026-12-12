@@ -13,7 +13,7 @@ export function ProcessSection() {
           eyebrow="Il percorso"
           id="process-title"
           title="Partiamo dalla situazione concreta che stai vivendo."
-          description="Non devi arrivare con un obiettivo perfettamente definito. Possiamo iniziare da ciò che oggi ti crea pressione, confusione o blocco."
+          description="Non devi arrivare con un obiettivo perfettamente definito. Non serve capire tutto prima di agire: un passo ragionato può aiutarti a capire. Il percorso segue sei momenti di lavoro."
         />
         <div className={styles.grid}>
           {coachingProcessSteps.map((step, index) => (

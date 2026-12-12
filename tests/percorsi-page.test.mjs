@@ -24,8 +24,10 @@ test('updated copy is rendered and original method remains intact', () => {
   }
   for (const text of strings(copy.method)) assert.ok(approved.includes(text), `Original method changed: ${text}`);
   assert.ok(plain.includes('gratuito di 30 minuti'));
-  assert.ok(plain.includes('online, senza obbligo di proseguire'));
-  assert.doesNotMatch(plain, /Pilot|pilota|6 incontri|sei incontri|6 settimane|700|1[.,]100|cinque partecipanti|Prezzo di lancio/);
+  assert.ok(plain.includes('online oppure in presenza da concordare, senza obbligo di proseguire'));
+  // Offer structure approved 11–12/12/2026 is public; prices, founder terms and guarantee are not.
+  assert.ok(plain.includes('sei incontri di 50–60 minuti, distribuiti nell’arco di dieci settimane'));
+  assert.doesNotMatch(plain, /Pilot|pilota|6 settimane|€|\b(?:330|660|700)\b|1[.,]100|cinque partecipanti|Prezzo di lancio|fondatore|incontri aggiuntivi|rate\b/);
 });
 test('one H1, exactly ten H2s in approved order; method H3s, semantic inclusions and FAQs', () => {
   assert.equal((main.match(/<h1\b/g) || []).length, 1);
@@ -38,9 +40,9 @@ test('one H1, exactly ten H2s in approved order; method H3s, semantic inclusions
 });
 test('approved absolute SEO title, canonical, descriptions, robots and social metadata', () => {
   assert.ok(html.includes('<title>Percorso di mental coaching individuale | Moreno Funari</title>'));
-  const description = 'Coaching personalizzato: si parte da CONFRONTO, incontro gratuito di 30 minuti, online, senza obbligo di proseguire.';
+  const description = 'Coaching personalizzato: si parte da CONFRONTO, incontro gratuito di 30 minuti, online o in presenza, senza obbligo di proseguire.';
   assert.ok(html.includes(`name="description" content="${description}"`));
-  const socialDescription = 'Coaching personalizzato a partire da una situazione concreta. Primo incontro CONFRONTO gratuito di 30 minuti, online.';
+  const socialDescription = 'Coaching personalizzato a partire da una situazione concreta. Primo incontro CONFRONTO gratuito di 30 minuti, online o in presenza.';
   for (const attribute of ['property="og:description"', 'name="twitter:description"']) assert.ok(html.includes(`${attribute} content="${socialDescription}"`));
   assert.ok(html.includes('rel="canonical" href="https://morenofunari.it/percorsi"'));
   assert.ok(html.includes('name="robots" content="index, follow"'));
@@ -91,7 +93,7 @@ test('coaching and contact present the current offer without retired commercial 
     assert.ok(page.includes('gratuito di 30 minuti'), route);
     assert.ok(page.includes('online'), route);
     assert.ok(page.includes('senza obbligo di proseguire'), route);
-    assert.doesNotMatch(page, /percorso pilota|nel Pilot|6 incontri|tre partecipanti/i, route);
+    assert.doesNotMatch(page, /percorso pilota|nel Pilot|tre partecipanti|€|fondatore|incontri aggiuntivi/i, route);
   }
 });
 

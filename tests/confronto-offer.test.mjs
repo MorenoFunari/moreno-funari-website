@@ -19,9 +19,9 @@ test('all built commercial pages and metadata exclude the retired Pilot offer', 
     // Legal disclosures are retained; they are not commercial offers.
     if (relative(root, path) === 'privacy-policy.html') continue;
     const html = readFileSync(path, 'utf8');
-    assert.doesNotMatch(visible(html), /\bpilot\b|pilota|(?:6|sei) incontri|massimo (?:3|tre) (?:posti|persone|partecipanti)/i, relative(root, path));
+    assert.doesNotMatch(visible(html), /\bpilot\b|pilota|massimo (?:3|tre) (?:posti|persone|partecipanti)|€|offerta fondatore|incontri aggiuntivi gratuiti|garanzia di accompagnamento/i, relative(root, path));
     for (const meta of html.matchAll(/<meta\b[^>]*content="([^"]*)"[^>]*>/g)) {
-      assert.doesNotMatch(meta[1], /\bpilot\b|pilota|(?:6|sei) incontri/i, relative(root, path));
+      assert.doesNotMatch(meta[1], /\bpilot\b|pilota|€/i, relative(root, path));
     }
   }
 });
@@ -62,7 +62,7 @@ test('approved CONFRONTO copy and Home CTA destinations are rendered exactly', (
     'Richiedi il primo incontro',
   ]) assert.ok(text.includes(expected), expected);
   assert.ok(html.includes('<title>CONFRONTO, primo incontro conoscitivo gratuito | Moreno Funari Mental Coach</title>'));
-  assert.ok(html.includes('name="description" content="30 minuti, online, per capire meglio la situazione che stai vivendo. Gratuito e senza obbligo di proseguire."'));
+  assert.ok(html.includes('name="description" content="30 minuti, online o di persona, per capire meglio la situazione che stai vivendo. Gratuito e senza obbligo di proseguire."'));
   const phone = html.match(/<input[^>]*name="phone"[^>]*>/)[0];
   assert.ok(!phone.includes('required'));
   const home = readFileSync(join(root, 'index.html'), 'utf8');

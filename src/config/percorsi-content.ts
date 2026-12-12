@@ -1,4 +1,4 @@
-// Updated offer approved by Moreno on 16 November 2026; narrative and method retained.
+// Offer structure approved 11–12 December 2026 (no public prices or guarantee); narrative and method retained.
 export const percorsiContent = {
   hero: {
     title: "Quando hai troppe cose in testa, da dove cominci?",
@@ -7,7 +7,7 @@ export const percorsiContent = {
       "Non sempre manca la volontà di agire. A volte è difficile capire da quale parte iniziare.",
       "Il coaching personalizzato è un percorso individuale di Mental Coaching per lavorare su una situazione concreta, fare chiarezza e individuare passi che puoi iniziare ad affrontare nella vita di tutti i giorni.",
     ],
-    format: "CONFRONTO è un primo incontro conoscitivo gratuito di 30 minuti, online, senza obbligo di proseguire.",
+    format: "CONFRONTO è un primo incontro conoscitivo gratuito di 30 minuti, online oppure in presenza da concordare, senza obbligo di proseguire.",
   },
   situations: {
     title: "Forse ti riconosci in una di queste situazioni",
@@ -20,13 +20,14 @@ export const percorsiContent = {
     ],
     paragraphs: [
       "Non devi riconoscerti in tutte. Ne basta una su cui senti il bisogno di fare chiarezza.",
-      "Il percorso è pensato soprattutto per lavoratori e professionisti. Non serve arrivare con un obiettivo già definito: una parte del lavoro consiste proprio nel rendere più leggibile quello che stai vivendo.",
+      "Il percorso è pensato per chi affronta blocco, pressione o incertezza nel lavoro, nello sport o nella vita. Non serve arrivare con un obiettivo già definito: una parte del lavoro consiste proprio nel rendere più leggibile quello che stai vivendo.",
     ],
   },
   definition: {
     title: "Un percorso individuale, partendo da una situazione concreta",
     paragraphs: [
       "Non è un insieme di consigli pronti da applicare.",
+      "Non serve aspettare di avere le idee chiare per muoverti. L’azione non serve soltanto a ottenere un risultato: un passo ragionato può diventare anche un modo per capire.",
       "È uno spazio di lavoro in cui partiamo dalla situazione che stai vivendo e proviamo a separare ciò che si è mescolato: quello che sai, quello che immagini, quello che temi, quello su cui puoi intervenire e quello che non dipende da te.",
       "Il percorso ha una struttura, ma non è uguale per tutti. Esercizi e passi concreti vengono scelti in base a quello che emerge durante gli incontri.",
     ],
@@ -39,12 +40,12 @@ export const percorsiContent = {
   includes: {
     title: "Cosa comprende il percorso",
     items: [
-      { title: "Incontri individuali", text: "Numero, durata e modalità degli incontri vengono concordati in base alla situazione." },
-      { title: "Durata", text: "La durata del percorso si definisce insieme, prima di iniziare." },
-      { title: "Lavoro tra gli incontri", text: "Osservazioni, esercizi e piccoli esperimenti nella vita di tutti i giorni." },
+      { title: "Sei incontri individuali", text: "Incontri di 50–60 minuti, online oppure in presenza." },
+      { title: "Dieci settimane", text: "Gli incontri sono distribuiti nell’arco di dieci settimane, per lasciare spazio all’esperienza tra un incontro e l’altro." },
+      { title: "Strumenti ed esercizi personalizzati", text: "Osservazioni, esercizi e piccoli passi scelti per la tua situazione: osservati a caldo e ripresi a mente fredda durante gli incontri." },
       { title: "Documento condiviso", text: "Strumenti di lavoro scelti in base a ciò che emerge nel percorso." },
       { title: "Supporto WhatsApp", text: "Eventuale supporto tra gli incontri, con modalità e confini concordati." },
-      { title: "Follow-up", text: "Eventuali momenti successivi si concordano in base al percorso." },
+      { title: "Valutazione finale e follow-up", text: "Alla fine riguardiamo il percorso e ciò che hai imparato, per lasciarti un metodo che puoi riutilizzare in autonomia. Il percorso comprende anche un follow-up finale." },
     ],
   },
   method: {
@@ -82,7 +83,7 @@ export const percorsiContent = {
     steps: [
       "Mi racconti brevemente la situazione che vorresti affrontare, compilando il modulo qui sotto.",
       "Leggo la tua richiesta e ti rispondo personalmente.",
-      "CONFRONTO è un primo incontro conoscitivo gratuito di 30 minuti, online, senza obbligo di proseguire. Serve a comprendere la situazione e valutare un eventuale percorso di coaching personalizzato.",
+      "CONFRONTO è un primo incontro conoscitivo gratuito di 30 minuti, online oppure in presenza da concordare, senza obbligo di proseguire. Serve a comprendere la situazione e a valutare insieme se un percorso di coaching personalizzato può esserti utile.",
       "Se entrambi lo riteniamo utile, definiamo modalità, condizioni e avvio del percorso.",
     ],
     note: "Se dalla tua richiesta emerge che serve un’altra figura professionale, te lo dico con chiarezza.",
@@ -97,13 +98,13 @@ export const percorsiContent = {
 
 export const percorsiFaqs = [
   { question: "Devo avere già un obiettivo preciso?", answer: "No. Puoi partire anche da una situazione che non riesci ancora a definire. Una parte del lavoro serve proprio a renderla più chiara." },
-  { question: "Gli incontri sono individuali?", answer: "Sì. Numero degli incontri, durata e modalità del percorso personalizzato si concordano prima di iniziare." },
+  { question: "Gli incontri sono individuali?", answer: "Sì. Il percorso prevede sei incontri individuali di 50–60 minuti, distribuiti nell’arco di dieci settimane, online oppure in presenza." },
   { question: "Tra un incontro e l’altro devo fare degli esercizi?", answer: "Possiamo concordare osservazioni, esercizi o piccoli esperimenti legati alla tua situazione. Non sono compiti standard uguali per tutti e non devono diventare un impegno scolastico." },
   { question: "Posso scriverti tra un incontro e l’altro?", answer: "Sì, su WhatsApp, per aggiornamenti brevi e dubbi sugli esercizi. Quello che richiede più spazio lo riprendiamo durante gli incontri. Non è un servizio di emergenza." },
   { question: "Chi sceglie i passi da fare?", answer: "Tu. Ti accompagno a individuarli, ma il passo è sempre una tua scelta." },
   { question: "Cosa succede se un passo non va come speravo?", answer: "Lo osserviamo insieme. Un risultato diverso da quello sperato non è un fallimento: è un’informazione che serve a decidere se continuare, modificare, ridimensionare o cambiare direzione." },
   { question: "Il percorso garantisce che risolverò il problema?", answer: "No, e non sarebbe corretto prometterlo. Lavoriamo per aumentare la chiarezza sulla situazione, sperimentare passi possibili e imparare dall’esperienza." },
   { question: "È una terapia?", answer: "No. Il Mental Coaching non è psicoterapia, non formula diagnosi e non sostituisce interventi sanitari quando sono necessari." },
-  { question: "Quanto costa CONFRONTO?", answer: "Il primo incontro conoscitivo è gratuito e dura 30 minuti. Può svolgersi online, senza obbligo di proseguire." },
+  { question: "Quanto costa CONFRONTO?", answer: "Il primo incontro conoscitivo è gratuito e dura 30 minuti. Può svolgersi online oppure in presenza, da concordare, senza obbligo di proseguire." },
   { question: "Il colloquio conoscitivo mi impegna a iniziare?", answer: "No. Serve a capire se il percorso è adatto alla tua situazione. Decidiamo insieme se ha senso proseguire." },
 ] as const;

@@ -16,7 +16,7 @@ const situations = [
 const nextSteps = [
   "Compili il modulo qui sotto, oppure scrivi CONFRONTO su Instagram.",
   "Dopo il modulo ricevi un’email automatica con il link Calendly: scegli tu giorno e orario.",
-  "Ci vediamo per 30 minuti: ti farò qualche domanda sulla tua situazione.",
+  "Ci vediamo per 30 minuti: ti faccio qualche domanda per comprendere la situazione e valutiamo insieme se un percorso di coaching può esserti utile.",
   "Se ci sono le condizioni per lavorare insieme, ti propongo un percorso di coaching personalizzato. Se non ci sono, te lo dico.",
 ] as const;
 
@@ -24,7 +24,7 @@ export const metadata: Metadata = createPageMetadata({
   title: "CONFRONTO, primo incontro conoscitivo gratuito | Moreno Funari Mental Coach",
   absoluteTitle: true,
   description:
-    "30 minuti, online, per capire meglio la situazione che stai vivendo. Gratuito e senza obbligo di proseguire.",
+    "30 minuti, online o di persona, per capire meglio la situazione che stai vivendo. Gratuito e senza obbligo di proseguire.",
   path: "/confronto",
 });
 

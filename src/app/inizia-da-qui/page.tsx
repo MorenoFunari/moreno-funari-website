@@ -158,6 +158,12 @@ export default function IniziaDaQuiPage() {
               pesa, puoi raccontarla a Moreno. Prima la richiesta viene letta e
               valutata con calma.
             </p>
+            <p>
+              CONFRONTO è un primo incontro conoscitivo gratuito di 30 minuti,
+              online oppure in presenza da concordare: serve a comprendere la
+              situazione e a valutare insieme se un percorso di coaching può
+              esserti utile.
+            </p>
             <TrackedCtaLink
               eventName="cta_click_confronto"
               href="/confronto"

@@ -80,7 +80,7 @@ export const contactFaqs = [
   {
     question: "Quando ricevo informazioni su durata, modalità e costi?",
     answer:
-      "CONFRONTO è un primo incontro conoscitivo gratuito di 30 minuti, online, senza obbligo di proseguire. Per un eventuale percorso personalizzato, durata, modalità e costi vengono concordati prima di iniziare.",
+      "CONFRONTO è un primo incontro conoscitivo gratuito di 30 minuti, online oppure in presenza da concordare, senza obbligo di proseguire. Il percorso individuale prevede sei incontri di 50–60 minuti in dieci settimane, online oppure in presenza; costi e condizioni vengono presentati dopo CONFRONTO, prima di iniziare.",
   },
   {
     question: "È meglio scrivere via email o su Instagram?",
