@@ -53,7 +53,7 @@ export function PilotCtaBanner({
           </h2>
           {isCompact ? (
             <p>
-              CONFRONTO è un primo incontro conoscitivo gratuito di 30 minuti, online, senza obbligo di proseguire.
+              CONFRONTO è un primo incontro conoscitivo gratuito di 30 minuti, online oppure in presenza da concordare, senza obbligo di proseguire.
             </p>
           ) : (
             <>

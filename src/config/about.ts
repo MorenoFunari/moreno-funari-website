@@ -12,9 +12,9 @@ export const workingPrinciples = [
       "Non serve avere già tutto chiaro. Possiamo iniziare dal punto in cui ti trovi oggi.",
   },
   {
-    title: "Fare chiarezza prima di agire",
+    title: "Agire anche per capire",
     description:
-      "Prima di cercare una soluzione, osserviamo cosa sta accadendo davvero.",
+      "Un passo ragionato, osservato a caldo e ripreso a mente fredda, aiuta a capire cosa sta accadendo davvero.",
   },
   {
     title: "Senza giudizio",

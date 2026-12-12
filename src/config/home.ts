@@ -36,11 +36,12 @@ export const startPaths = [
 ] as const;
 
 export const approachSteps = [
-  "Fermarsi senza giudicarsi.",
-  "Osservare cosa sta accadendo davvero.",
-  "Distinguere il problema dalla pressione costruita intorno.",
-  "Riconoscere ciò che dipende da te.",
-  "Scegliere un passo concreto e sostenibile.",
+  "ANALIZZO — rendo leggibile la situazione, separando fatti, ipotesi e timori.",
+  "CREO LE CONDIZIONI — cerco ciò che può renderla un po’ più affrontabile.",
+  "FACCIO UN PASSO — scelgo un’azione concreta e possibile, anche per capire.",
+  "OSSERVO — guardo cosa è successo, a caldo e a mente fredda.",
+  "RIPROVO — continuo, modifico o cambio direzione in base a ciò che ho osservato.",
+  "VALUTO — riconosco cosa è cambiato e cosa posso riutilizzare in autonomia.",
 ] as const;
 
 export const resources = [

@@ -23,29 +23,34 @@ export const coachingDoesNotOffer = [
 
 export const coachingProcessSteps = [
   {
-    title: "Raccontare il punto di partenza",
+    title: "ANALIZZO",
     description:
-      "Osserviamo ciò che sta accadendo e il modo in cui lo stai vivendo.",
+      "Rendiamo leggibile la situazione: fatti, ipotesi e timori, ciò che dipende da te e ciò che non dipende da te.",
   },
   {
-    title: "Capire su cosa lavorare",
+    title: "CREO LE CONDIZIONI",
     description:
-      "Distinguiamo il problema centrale da tutto ciò che si è accumulato intorno.",
+      "Guardiamo cosa può rendere la situazione un po’ più affrontabile e dove puoi intervenire.",
   },
   {
-    title: "Riconoscere ostacoli e risorse",
+    title: "FACCIO UN PASSO",
     description:
-      "Esploriamo pensieri, abitudini, capacità e possibilità già presenti.",
+      "Scegli tu un’azione concreta e possibile. Non deve essere perfetta: serve anche a capire.",
   },
   {
-    title: "Scegliere un passo concreto",
+    title: "OSSERVO",
     description:
-      "Individuiamo un’azione realistica, coerente con la tua situazione e con i tuoi tempi.",
+      "Guardiamo cosa è successo, a caldo e a mente fredda, per imparare dall’esperienza senza giudicarti.",
   },
   {
-    title: "Osservare ciò che impari",
+    title: "RIPROVO",
     description:
-      "Verifichiamo cosa sta funzionando, cosa va adattato e cosa stai comprendendo di te.",
+      "Sulla base di ciò che hai osservato, decidi se continuare, modificare o cambiare direzione.",
+  },
+  {
+    title: "VALUTO",
+    description:
+      "Riguardiamo il percorso: cosa è più chiaro, cosa è cambiato e cosa puoi riutilizzare in autonomia.",
   },
 ] as const;
 
@@ -112,12 +117,12 @@ export const coachingFaqs = [
   {
     question: "Quante sessioni servono?",
     answer:
-      "Il percorso è personalizzato. Durata, numero degli incontri, modalità e costi si concordano prima di iniziare, dopo il primo incontro conoscitivo.",
+      "Il percorso individuale prevede sei incontri di 50–60 minuti, distribuiti nell’arco di dieci settimane, online oppure in presenza. Costi e condizioni vengono presentati dopo il primo incontro conoscitivo.",
   },
   {
     question: "Posso iniziare con un solo confronto?",
     answer:
-      "CONFRONTO è un primo incontro conoscitivo gratuito di 30 minuti, online, senza obbligo di proseguire. Serve a comprendere la situazione e valutare un eventuale percorso personalizzato.",
+      "CONFRONTO è un primo incontro conoscitivo gratuito di 30 minuti, online oppure in presenza da concordare, senza obbligo di proseguire. Serve a comprendere la situazione e a valutare insieme se un percorso di coaching personalizzato può esserti utile.",
   },
   {
     question: "Qual è la differenza rispetto alla psicoterapia?",
@@ -127,6 +132,6 @@ export const coachingFaqs = [
   {
     question: "Dove trovo durata, modalità e costi?",
     answer:
-      "CONFRONTO è gratuito e dura 30 minuti, online. Durata, modalità e costi di un eventuale percorso personalizzato vengono chiariti prima di iniziare.",
+      "CONFRONTO è gratuito e dura 30 minuti, online oppure in presenza da concordare. Il percorso prevede sei incontri di 50–60 minuti in dieci settimane, online oppure in presenza; costi e condizioni vengono presentati nella proposta personalizzata, dopo CONFRONTO.",
   },
 ] as const;

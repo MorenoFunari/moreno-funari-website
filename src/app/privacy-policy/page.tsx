@@ -180,7 +180,7 @@ export default function PrivacyPolicyPage() {
 
           <section className={styles.section}>
             <h2 className={styles.sectionTitle}>5. CONFRONTO: richiesta e prenotazione</h2>
-            <p>CONFRONTO è un incontro conoscitivo gratuito, esclusivamente online, di 30 minuti.
+            <p>CONFRONTO è un incontro conoscitivo gratuito di 30 minuti, online oppure in presenza da concordare.
               Non è una sessione di coaching e non obbliga a proseguire. Un eventuale percorso
               successivo è personalizzato e a pagamento.</p>
             <p>Il modulo sul sito raccoglie nome, email, telefono se fornito, situazione descritta,

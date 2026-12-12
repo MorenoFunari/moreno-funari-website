@@ -16,7 +16,7 @@ export function ApproachSection() {
             eyebrow="Il mio approccio"
             id="approach-title"
             title="Non si tratta di dirti cosa fare."
-            description="Il coaching non offre una formula pronta. Crea uno spazio in cui puoi fermarti, ascoltarti e scegliere con maggiore consapevolezza."
+            description="Chiarezza, non motivazione. Non serve capire tutto prima di muoverti: un passo ragionato può diventare un modo per capire. La chiarezza arriva mentre cammini."
           />
 
           <p>

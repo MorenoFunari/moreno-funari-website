@@ -20,7 +20,7 @@ import { createPageMetadata } from "@/lib/seo/metadata";
 export const metadata: Metadata = createPageMetadata({
   title: "Mental coaching online",
   description:
-    "Coaching personalizzato per affrontare blocco e pressione. CONFRONTO gratuito di 30 minuti, online, senza obbligo di proseguire.",
+    "Coaching personalizzato per affrontare blocco e pressione. CONFRONTO gratuito di 30 minuti, online o in presenza, senza obbligo di proseguire.",
   path: "/coaching",
 });
 
@@ -45,7 +45,7 @@ export default function CoachingPage() {
         noteLabel="Situazione concreta"
         page="/coaching"
         source="coaching_form"
-        text="CONFRONTO è un primo incontro conoscitivo gratuito di 30 minuti, online, senza obbligo di proseguire. Serve a comprendere la situazione e valutare un eventuale percorso di coaching personalizzato a pagamento."
+        text="CONFRONTO è un primo incontro conoscitivo gratuito di 30 minuti, online oppure in presenza da concordare, senza obbligo di proseguire. Serve a comprendere la situazione e a valutare insieme se un percorso di coaching personalizzato, a pagamento, può esserti utile."
         points={[]}
         title="Vuoi capire se il coaching può fare per te?"
       />

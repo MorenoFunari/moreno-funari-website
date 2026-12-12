@@ -11,7 +11,7 @@ import styles from "./page.module.css";
 export const metadata: Metadata = createPageMetadata({
   title: "CONFRONTO gratuito di 30 minuti | Moreno Funari",
   description:
-    "Un primo incontro conoscitivo gratuito di 30 minuti con Moreno Funari, online, senza obbligo di proseguire.",
+    "Un primo incontro conoscitivo gratuito di 30 minuti con Moreno Funari, online oppure in presenza da concordare, senza obbligo di proseguire.",
   path: "/ads/confronto",
   noIndex: true,
   absoluteTitle: true,
@@ -52,7 +52,7 @@ export default function AdsConfrontoPage() {
               poi ti chiedi se sei all’altezza.
             </p>
             <p className={styles.contactHint}>
-              CONFRONTO è un primo incontro conoscitivo gratuito di 30 minuti, online, senza obbligo di proseguire. Serve a comprendere la situazione e valutare un eventuale percorso di coaching personalizzato a pagamento.
+              CONFRONTO è un primo incontro conoscitivo gratuito di 30 minuti, online oppure in presenza da concordare, senza obbligo di proseguire. Serve a comprendere la situazione e a valutare insieme se un percorso di coaching personalizzato, a pagamento, può esserti utile.
             </p>
             <div className={styles.action}>
               <ButtonLink href="#richiesta-confronto" external size="large">
@@ -91,7 +91,7 @@ export default function AdsConfrontoPage() {
           <ol>
             <li><strong>Mi racconti una situazione concreta.</strong> Compili il modulo qui sotto oppure, se preferisci, mi scrivi su WhatsApp.</li>
             <li>Dopo il modulo ricevi un’email automatica con il link Calendly per scegliere giorno e orario. Per WhatsApp ti rispondo personalmente.</li>
-            <li>Ci incontriamo online per un primo incontro conoscitivo gratuito di 30 minuti, online, senza obbligo di proseguire.</li>
+            <li>Ci incontriamo per un primo incontro conoscitivo gratuito di 30 minuti, online oppure in presenza da concordare, senza obbligo di proseguire.</li>
             <li>Solo successivamente, se lo riteniamo utile entrambi, possiamo parlare di un eventuale percorso.</li>
           </ol>
         </section>
