@@ -46,7 +46,7 @@ const articleTitles: Partial<Record<string, string>> = {
   "quando-ti-senti-bloccato-non-devi-cambiare-tutto":
     "Ti senti bloccato? Non devi cambiare tutto",
   "come-staccare-dal-lavoro-a-fine-giornata":
-    "Come staccare dal lavoro a fine giornata",
+    "Come staccare dal lavoro a fine giornata: chiudere il computer non basta",
   "mental-coach-e-psicologo-qual-e-la-differenza":
     "Mental coach e psicologo: qual è la differenza?",
   "perche-rimandi-anche-quando-sai-cosa-dovresti-fare":
