@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { TrackedConfrontoLink } from "@/components/analytics/tracked-confronto-link";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
@@ -23,12 +24,19 @@ export function CoachingLandingPage({
   leadMagnet,
   page,
 }: CoachingLandingPageProps) {
+  const promotesConfronto = page.primaryCta.href === "/confronto";
+  const heroLinks = page.heroLinks?.map((link) => (
+    <p key={link.href}>
+      {link.before}<Link href={link.href}>{link.label}</Link>{link.after}
+    </p>
+  ));
+
   return (
     <>
       <Container
         as="section"
         aria-labelledby="landing-hero-title"
-        className={styles.hero}
+        className={promotesConfronto ? styles.confrontoHero : styles.hero}
       >
         <div className={styles.heroContent}>
           <Eyebrow className={styles.eyebrow}>{page.eyebrow}</Eyebrow>
@@ -39,20 +47,22 @@ export function CoachingLandingPage({
             {page.heroText.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
-            {page.heroLinks?.map((link) => (
-              <p key={link.href}>
-                {link.before}<Link href={link.href}>{link.label}</Link>{link.after}
-              </p>
-            ))}
+            {!page.afterActions && heroLinks}
           </div>
           <div className={styles.actions} aria-label="Azioni principali">
-            <ButtonLink
-              external={page.primaryCta.external}
-              href={page.primaryCta.href}
-              size="large"
-            >
-              {page.primaryCta.label}
-            </ButtonLink>
+            {promotesConfronto ? (
+              <TrackedConfrontoLink location="coaching_hero" page={page.path} size="large">
+                {page.primaryCta.label}
+              </TrackedConfrontoLink>
+            ) : (
+              <ButtonLink
+                external={page.primaryCta.external}
+                href={page.primaryCta.href}
+                size="large"
+              >
+                {page.primaryCta.label}
+              </ButtonLink>
+            )}
             <ButtonLink
               external={page.secondaryCta.external}
               href={page.secondaryCta.href}
@@ -62,6 +72,12 @@ export function CoachingLandingPage({
               {page.secondaryCta.label}
             </ButtonLink>
           </div>
+          {page.afterActions && (
+            <div className={styles.heroCopy}>
+              <p>{page.afterActions}</p>
+              {heroLinks}
+            </div>
+          )}
         </div>
       </Container>
 
@@ -260,9 +276,20 @@ export function CoachingLandingPage({
             {page.closing.title}
           </h2>
           <p>{page.closing.text}</p>
-          <ButtonLink href={page.closing.href ?? "/contatti"} size="large" variant="ghost">
-            {page.closing.primaryCta}
-          </ButtonLink>
+          {promotesConfronto && page.closing.href === "/confronto" ? (
+            <TrackedConfrontoLink
+              location="coaching_closing"
+              page={page.path}
+              size="large"
+              variant="ghost"
+            >
+              {page.closing.primaryCta}
+            </TrackedConfrontoLink>
+          ) : (
+            <ButtonLink href={page.closing.href ?? "/contatti"} size="large" variant="ghost">
+              {page.closing.primaryCta}
+            </ButtonLink>
+          )}
         </div>
       </Container>
     </>
