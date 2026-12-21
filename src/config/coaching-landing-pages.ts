@@ -23,6 +23,7 @@ export type CoachingLandingPage = {
   eyebrow: string;
   heroTitle: string;
   heroText: string[];
+  afterActions?: string;
   heroLinks?: ContextualLink[];
   primaryCta: {
     label: string;
@@ -811,13 +812,14 @@ export const coachingLandingPages = {
     heroTitle: "Mental coach a Frascati e online",
     heroText: [
       "Un percorso concreto per lavorare su blocco, fiducia, pressione, responsabilità e presenza mentale, anche se non sai ancora da dove iniziare.",
-      "Se vivi a Frascati, nei Castelli Romani, a Roma Sud o anche altrove, puoi valutare un percorso di mental coaching con Moreno Funari, anche online.",
+      "CONFRONTO è un primo incontro conoscitivo gratuito di 30 minuti, senza obbligo di proseguire.",
     ],
+    afterActions: "Se vivi a Frascati, nei Castelli Romani, a Roma Sud o anche altrove, puoi valutare un percorso di mental coaching con Moreno Funari, anche online.",
     heroLinks: [
       { before: "Prima di scegliere un percorso, puoi conoscere ", label: "la mia storia e il mio modo di lavorare", href: "/chi-sono", after: "." },
     ],
-    primaryCta: { label: "Raccontami cosa stai vivendo", href: "/contatti" },
-    secondaryCta: { label: "Scopri cosa fa un mental coach", href: "/coaching/cosa-fa-un-mental-coach" },
+    primaryCta: { label: "Raccontami cosa stai vivendo", href: "/confronto" },
+    secondaryCta: { label: "Altri modi per contattarmi", href: "/contatti" },
     situations: {
       eyebrow: "Una presenza vicina",
       title: "Se vivi a Frascati, nei Castelli Romani o a Roma Sud.",
@@ -905,7 +907,7 @@ export const coachingLandingPages = {
       { question: "Il mental coaching sostituisce uno psicologo?", answer: "No. Il mental coaching non è terapia, non fa diagnosi e non tratta disturbi. Quando il disagio è intenso o persistente, coinvolge sintomi o sofferenza significativa, è più appropriato rivolgersi a uno psicologo o a un professionista sanitario." },
       { question: "Come faccio a capire se è il percorso giusto per me?", answer: "Puoi partire descrivendo la situazione e ciò che vorresti affrontare. Un primo confronto serve anche a chiarire aspettative e confini, senza obbligarti a iniziare un percorso." },
     ],
-    closing: { title: "Possiamo partire da una conversazione semplice.", text: "Se vivi a Frascati, nei Castelli Romani o anche altrove, e senti che c’è un tema che continua a pesarti, possiamo osservare cosa sta succedendo, cosa hai già provato e quale potrebbe essere un primo passo possibile.", primaryCta: "Raccontami cosa stai vivendo" },
+    closing: { title: "Possiamo partire da una conversazione semplice.", text: "Se vivi a Frascati, nei Castelli Romani o anche altrove, e senti che c’è un tema che continua a pesarti, possiamo osservare cosa sta succedendo, cosa hai già provato e quale potrebbe essere un primo passo possibile.", primaryCta: "Raccontami cosa stai vivendo", href: "/confronto" },
   },
 } as const satisfies Record<string, CoachingLandingPage>;
 
