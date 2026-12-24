@@ -1,5 +1,8 @@
 import type { NextConfig } from "next";
 
+// SAE: article ratings and comments (src/components/blog/article-engagement.tsx).
+const saeOrigin = "https://sae-production.morenosolution.workers.dev";
+
 const securityHeaders = [
   {
     key: "Content-Security-Policy",
@@ -8,12 +11,12 @@ const securityHeaders = [
       "base-uri 'self'",
       "frame-ancestors 'self'",
       "object-src 'none'",
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://connect.facebook.net",
+      `script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://connect.facebook.net ${saeOrigin}`,
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       "img-src 'self' data: blob: https: https://www.facebook.com",
       "font-src 'self' data: https://fonts.gstatic.com",
       "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://connect.facebook.net https://www.facebook.com https://api.brevo.com",
-      "frame-src 'self' https://www.youtube.com https://www.google.com",
+      `frame-src 'self' https://www.youtube.com https://www.google.com ${saeOrigin}`,
       "form-action 'self' https://4ae90352.sibforms.com",
       "upgrade-insecure-requests",
     ].join("; "),

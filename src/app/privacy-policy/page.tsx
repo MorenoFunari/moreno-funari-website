@@ -8,8 +8,8 @@ import { createPageMetadata } from "@/lib/seo/metadata";
 import styles from "../legal-page.module.css";
 
 const privacyContactEmail = "info@morenofunari.it";
-const privacyLastUpdatedIso = "2026-11-17";
-const privacyLastUpdatedLabel = "17 novembre 2026";
+const privacyLastUpdatedIso = "2026-12-24";
+const privacyLastUpdatedLabel = "24 dicembre 2026";
 
 export const metadata: Metadata = createPageMetadata({
   title: "Privacy Policy",
@@ -259,7 +259,45 @@ export default function PrivacyPolicyPage() {
           </section>
 
           <section className={styles.section}>
-            <h2 className={styles.sectionTitle}>7. Google Analytics 4</h2>
+            <h2 className={styles.sectionTitle}>7. Valutazioni e commenti agli articoli</h2>
+            <p>In fondo agli articoli del blog puoi lasciare una valutazione
+              (Sì, In parte, No), un commento o un messaggio privato. Il riquadro
+              è fornito dal servizio Smart Article Engagement di MorenoSolution e
+              si carica da un indirizzo separato dal sito.</p>
+            <p>Dati trattati: la valutazione, il nome che scegli di indicare, il
+              testo del commento e, solo se vuoi ricevere una risposta privata,
+              l’indirizzo email. L’email non è mai pubblicata né mostrata ad altri
+              lettori. Strumenti tecnici del riquadro, descritti nella Cookie Policy:
+              il cookie partizionato sae_vote (30 giorni) evita voti doppi e abusi;
+              il cookie sae_reader (30 minuti) apre la conversazione privata dal
+              link ricevuto via email. Per limitare gli abusi l’indirizzo IP è usato
+              solo in forma cifrata (HMAC) e per 10 minuti.</p>
+            <p>Finalità e base giuridica: pubblicare i commenti dopo la
+              moderazione, rispondere alle tue domande e raccogliere statistiche
+              sull’articolo, sulla base della tua richiesta (art. 6, par. 1,
+              lett. b GDPR) e del legittimo interesse a gestire uno spazio di
+              commento sicuro (art. 6, par. 1, lett. f GDPR).</p>
+            <p>Pubblicazione: un commento diventa visibile solo se scegli
+              «Visibile a tutti» e dopo l’approvazione. I messaggi privati e le
+              note interne non sono mai pubblici. Un sistema a regole ordina i
+              messaggi per priorità e segnala quelli delicati a una persona; la
+              decisione di pubblicare o rispondere è sempre di Moreno. Ti chiediamo
+              di non inserire dati sulla salute, su minori o sulla vita privata di
+              altre persone: questo spazio non è un servizio di emergenza né di
+              supporto psicologico, e i contenuti di questo tipo non vengono
+              pubblicati.</p>
+            <p>Conservazione: 60 giorni dall’ultima modifica, poi la cancellazione;
+              puoi chiederla prima scrivendo a info@morenofunari.it. Il link
+              ricevuto via email per leggere una risposta privata vale 30 minuti e
+              una sola volta. La cancellazione è automatica e giornaliera e lascia
+              solo una traccia tecnica senza testo né dati personali. Le notifiche
+              email non contengono il testo dei messaggi né i tuoi dati. Il
+              conferimento è facoltativo: senza nome e commento non è possibile
+              commentare, senza email non è possibile ricevere una risposta privata.</p>
+          </section>
+
+          <section className={styles.section}>
+            <h2 className={styles.sectionTitle}>8. Google Analytics 4</h2>
             <p>
               Il sito può usare Google Analytics 4, Measurement ID
               G-Z7E9BSCE4N, fornito da Google Ireland Limited. Il tag viene caricato
@@ -329,7 +367,7 @@ export default function PrivacyPolicyPage() {
 
           <section className={styles.section}>
             <h2 className={styles.sectionTitle}>
-              8. Preferenza analytics
+              9. Preferenza analytics
             </h2>
             <p>
               La scelta relativa ad Analytics viene salvata in localStorage con
@@ -346,7 +384,7 @@ export default function PrivacyPolicyPage() {
 
           <section className={styles.section}>
             <h2 className={styles.sectionTitle}>
-              9. Destinatari e fornitori
+              10. Destinatari e fornitori
             </h2>
             <ul className={styles.cardList}>
               <li className={styles.card}>
@@ -402,6 +440,15 @@ export default function PrivacyPolicyPage() {
                   Non è incorporato un widget ManyChat nel sito.</p>
               </li>
               <li className={styles.card}>
+                <h3 className={styles.subTitle}>Cloudflare, Supabase e OVHcloud</h3>
+                <p>
+                  Fornitori del servizio di valutazioni e commenti agli articoli
+                  (sezione 7): Cloudflare per l’esecuzione del servizio, Supabase
+                  per il database (Irlanda, Unione europea), OVHcloud per l’invio delle email di
+                  risposta.
+                </p>
+              </li>
+              <li className={styles.card}>
                 <h3 className={styles.subTitle}>MongoDB e OpenAI</h3>
                 <p>
                   Sono utilizzati nell’app separata Un Passo Possibile AI:
@@ -431,7 +478,7 @@ export default function PrivacyPolicyPage() {
 
           <section className={styles.section}>
             <h2 className={styles.sectionTitle}>
-              10. Trasferimenti internazionali
+              11. Trasferimenti internazionali
             </h2>
             <p>
               Alcuni fornitori possono trattare dati anche al di fuori dello
@@ -459,12 +506,30 @@ export default function PrivacyPolicyPage() {
                   Privacy Policy di Google
                 </a>
               </li>
+              <li>
+                <a
+                  href="https://www.cloudflare.com/privacypolicy/"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  Privacy Policy di Cloudflare
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://supabase.com/privacy"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  Privacy Policy di Supabase
+                </a>
+              </li>
             </ul>
           </section>
 
           <section className={styles.section}>
             <h2 className={styles.sectionTitle}>
-              11. Diritti dell’interessato
+              12. Diritti dell’interessato
             </h2>
             <p>
               Puoi chiedere accesso, rettifica, cancellazione, limitazione,
@@ -491,7 +556,7 @@ export default function PrivacyPolicyPage() {
 
           <section className={styles.section}>
             <h2 className={styles.sectionTitle}>
-              12. Natura del conferimento
+              13. Natura del conferimento
             </h2>
             <p>
               I dati tecnici sono necessari per rendere disponibile il sito.
@@ -523,17 +588,19 @@ export default function PrivacyPolicyPage() {
 
           <section className={styles.section}>
             <h2 className={styles.sectionTitle}>
-              13. Decisioni automatizzate
+              14. Decisioni automatizzate
             </h2>
             <p>
               Il sito non utilizza processi decisionali automatizzati che
               producano effetti giuridici o analogamente significativi
-              sull’utente.
+              sull’utente. Nello spazio commenti un sistema a regole ordina
+              soltanto i messaggi per priorità; pubblicazione e risposte sono
+              decise da una persona.
             </p>
           </section>
 
           <section className={styles.section}>
-            <h2 className={styles.sectionTitle}>14. Aggiornamenti</h2>
+            <h2 className={styles.sectionTitle}>15. Aggiornamenti</h2>
             <p>
               Questa informativa può essere aggiornata quando cambiano servizi,
               fornitori, funzionalità, norme o modalità di trattamento.
