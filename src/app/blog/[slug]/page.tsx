@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 
+import { ArticleEngagement } from "@/components/blog/article-engagement";
 import { mdxComponents } from "@/components/blog/mdx-components";
 import { LeadMagnetBanner } from "@/components/lead-magnet/lead-magnet-banner";
 import { PilotCtaBanner } from "@/components/pilot/pilot-cta-banner";
@@ -239,6 +240,8 @@ export default async function BlogArticlePage({
           source="blog_pilot_banner"
           variant="compact"
         />
+
+        <ArticleEngagement slug={post.slug} />
 
         <footer className={styles.footer}>
           <p>
