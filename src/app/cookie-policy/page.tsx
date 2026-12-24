@@ -27,8 +27,8 @@ export default function CookiePolicyPage() {
           </p>
           <p className={styles.updated}>
             Ultimo aggiornamento:{" "}
-            <time dateTime="2026-11-17">
-              17 novembre 2026
+            <time dateTime="2026-12-24">
+              24 dicembre 2026
             </time>
           </p>
         </header>
@@ -91,6 +91,30 @@ export default function CookiePolicyPage() {
                     <td>6 mesi</td>
                     <td>Necessario</td>
                     <td>Moreno Funari</td>
+                  </tr>
+                  <tr>
+                    <td>sae_vote</td>
+                    <td>Cookie tecnico partizionato del riquadro commenti</td>
+                    <td>Evitare voti doppi e abusi su valutazioni e commenti</td>
+                    <td>30 giorni</td>
+                    <td>Necessario</td>
+                    <td>MorenoSolution (Smart Article Engagement)</td>
+                  </tr>
+                  <tr>
+                    <td>sae_reader</td>
+                    <td>Cookie tecnico della pagina della conversazione privata</td>
+                    <td>Aprire la risposta privata dal link ricevuto via email</td>
+                    <td>30 minuti</td>
+                    <td>Necessario</td>
+                    <td>MorenoSolution (Smart Article Engagement)</td>
+                  </tr>
+                  <tr>
+                    <td>sae_ref</td>
+                    <td>sessionStorage della pagina della conversazione privata</td>
+                    <td>Mantenere aperta la conversazione nella scheda</td>
+                    <td>Fino alla chiusura della scheda</td>
+                    <td>Necessario</td>
+                    <td>MorenoSolution (Smart Article Engagement)</td>
                   </tr>
                 </tbody>
               </table>

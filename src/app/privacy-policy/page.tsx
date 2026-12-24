@@ -267,9 +267,11 @@ export default function PrivacyPolicyPage() {
             <p>Dati trattati: la valutazione, il nome che scegli di indicare, il
               testo del commento e, solo se vuoi ricevere una risposta privata,
               l’indirizzo email. L’email non è mai pubblicata né mostrata ad altri
-              lettori. Un cookie tecnico partizionato (sae_vote, 30 giorni) evita
-              voti doppi e abusi; per lo stesso scopo l’indirizzo IP è usato solo
-              in forma cifrata (HMAC) per 10 minuti.</p>
+              lettori. Strumenti tecnici del riquadro, descritti nella Cookie Policy:
+              il cookie partizionato sae_vote (30 giorni) evita voti doppi e abusi;
+              il cookie sae_reader (30 minuti) apre la conversazione privata dal
+              link ricevuto via email. Per limitare gli abusi l’indirizzo IP è usato
+              solo in forma cifrata (HMAC) e per 10 minuti.</p>
             <p>Finalità e base giuridica: pubblicare i commenti dopo la
               moderazione, rispondere alle tue domande e raccogliere statistiche
               sull’articolo, sulla base della tua richiesta (art. 6, par. 1,
@@ -277,15 +279,21 @@ export default function PrivacyPolicyPage() {
               commento sicuro (art. 6, par. 1, lett. f GDPR).</p>
             <p>Pubblicazione: un commento diventa visibile solo se scegli
               «Visibile a tutti» e dopo l’approvazione. I messaggi privati e le
-              note interne non sono mai pubblici. Ti chiediamo di non inserire dati
-              sulla salute, su minori o sulla vita privata di altre persone: questo
-              spazio non è un servizio di emergenza né di supporto psicologico, e i
-              contenuti di questo tipo non vengono pubblicati.</p>
+              note interne non sono mai pubblici. Un sistema a regole ordina i
+              messaggi per priorità e segnala quelli delicati a una persona; la
+              decisione di pubblicare o rispondere è sempre di Moreno. Ti chiediamo
+              di non inserire dati sulla salute, su minori o sulla vita privata di
+              altre persone: questo spazio non è un servizio di emergenza né di
+              supporto psicologico, e i contenuti di questo tipo non vengono
+              pubblicati.</p>
             <p>Conservazione: 60 giorni dall’ultima modifica, poi la cancellazione;
               puoi chiederla prima scrivendo a info@morenofunari.it. Il link
               ricevuto via email per leggere una risposta privata vale 30 minuti e
-              una sola volta. Le notifiche email non contengono il testo dei
-              messaggi né i tuoi dati.</p>
+              una sola volta. La cancellazione è automatica e giornaliera e lascia
+              solo una traccia tecnica senza testo né dati personali. Le notifiche
+              email non contengono il testo dei messaggi né i tuoi dati. Il
+              conferimento è facoltativo: senza nome e commento non è possibile
+              commentare, senza email non è possibile ricevere una risposta privata.</p>
           </section>
 
           <section className={styles.section}>
@@ -436,7 +444,7 @@ export default function PrivacyPolicyPage() {
                 <p>
                   Fornitori del servizio di valutazioni e commenti agli articoli
                   (sezione 7): Cloudflare per l’esecuzione del servizio, Supabase
-                  per il database in Europa, OVHcloud per l’invio delle email di
+                  per il database (Irlanda, Unione europea), OVHcloud per l’invio delle email di
                   risposta.
                 </p>
               </li>
@@ -496,6 +504,24 @@ export default function PrivacyPolicyPage() {
                   target="_blank"
                 >
                   Privacy Policy di Google
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.cloudflare.com/privacypolicy/"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  Privacy Policy di Cloudflare
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://supabase.com/privacy"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  Privacy Policy di Supabase
                 </a>
               </li>
             </ul>
@@ -567,7 +593,9 @@ export default function PrivacyPolicyPage() {
             <p>
               Il sito non utilizza processi decisionali automatizzati che
               producano effetti giuridici o analogamente significativi
-              sull’utente.
+              sull’utente. Nello spazio commenti un sistema a regole ordina
+              soltanto i messaggi per priorità; pubblicazione e risposte sono
+              decise da una persona.
             </p>
           </section>
 
