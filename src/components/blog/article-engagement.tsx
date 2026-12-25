@@ -9,7 +9,7 @@ import styles from "./article-engagement.module.css";
 // mounts the placeholder when it runs, so it is inserted again for each
 // article (client-side navigation keeps the page). If SAE is down or the
 // site is disabled, the frame stays hidden and the article is untouched.
-export const saeOrigin = "https://sae-production.morenosolution.workers.dev";
+export const saeOrigin = "https://sae.morenosolution.it";
 const saeSite = "mf";
 
 type ArticleEngagementProps = {
