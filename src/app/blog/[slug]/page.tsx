@@ -227,6 +227,8 @@ export default async function BlogArticlePage({
           <MDXRemote components={mdxComponents} source={post.content} />
         </div>
 
+        <ArticleEngagement slug={post.slug} />
+
         {leadMagnetPlacement ? (
           <LeadMagnetBanner
             placement={leadMagnetPlacement}
@@ -240,8 +242,6 @@ export default async function BlogArticlePage({
           source="blog_pilot_banner"
           variant="compact"
         />
-
-        <ArticleEngagement slug={post.slug} />
 
         <footer className={styles.footer}>
           <p>
