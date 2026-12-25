@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 // SAE: article ratings and comments (src/components/blog/article-engagement.tsx).
-const saeOrigin = "https://sae-production.morenosolution.workers.dev";
+const saeOrigin = "https://sae.morenosolution.it";
 
 const securityHeaders = [
   {
