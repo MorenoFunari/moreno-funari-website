@@ -8,8 +8,8 @@ import { createPageMetadata } from "@/lib/seo/metadata";
 import styles from "../legal-page.module.css";
 
 const privacyContactEmail = "info@morenofunari.it";
-const privacyLastUpdatedIso = "2026-12-24";
-const privacyLastUpdatedLabel = "24 dicembre 2026";
+const privacyLastUpdatedIso = "2026-12-28";
+const privacyLastUpdatedLabel = "28 dicembre 2026";
 
 export const metadata: Metadata = createPageMetadata({
   title: "Privacy Policy",
@@ -286,6 +286,22 @@ export default function PrivacyPolicyPage() {
               altre persone: questo spazio non è un servizio di emergenza né di
               supporto psicologico, e i contenuti di questo tipo non vengono
               pubblicati.</p>
+            <p>Assistente: per classificare i messaggi dubbi e proporre bozze di
+              risposta il servizio può usare un modello di intelligenza
+              artificiale eseguito da Cloudflare (Workers AI). Prima dell’invio
+              toglie automaticamente email, link, numeri di telefono, indirizzi,
+              codici fiscali, IBAN e il nome che hai indicato e accorcia il testo.
+              È una riduzione basata su regole, non un’anonimizzazione: altri dati
+              scritti nel messaggio possono restare. Il modello non pubblica né
+              invia nulla e non prende decisioni che ti riguardano: ogni bozza è
+              letta e approvata da Moreno. I messaggi non sono usati da me per
+              addestrare modelli.</p>
+            <p>Contatti: se indichi l’email, nome ed email sono conservati nella
+              rubrica dei contatti del riquadro, con gli articoli e i temi dei
+              tuoi messaggi, per riconoscere chi ha già scritto e rispondere in
+              modo coerente. Non è chiesto alcun consenso marketing: l’email non è
+              usata per newsletter o promozioni. Il contatto è cancellato 60 giorni
+              dopo l’ultimo messaggio.</p>
             <p>Conservazione: 60 giorni dall’ultima modifica, poi la cancellazione;
               puoi chiederla prima scrivendo a info@morenofunari.it. Il link
               ricevuto via email per leggere una risposta privata vale 30 minuti e
@@ -443,7 +459,9 @@ export default function PrivacyPolicyPage() {
                 <h3 className={styles.subTitle}>Cloudflare, Supabase e OVHcloud</h3>
                 <p>
                   Fornitori del servizio di valutazioni e commenti agli articoli
-                  (sezione 7): Cloudflare per l’esecuzione del servizio, Supabase
+                  (sezione 7): Cloudflare per l’esecuzione del servizio e per
+                  l’assistente (Workers AI; trasferimenti extra UE coperti dal Data
+                  Privacy Framework UE-USA e dalle clausole contrattuali tipo), Supabase
                   per il database (Irlanda, Unione europea), OVHcloud per l’invio delle email di
                   risposta.
                 </p>
