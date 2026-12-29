@@ -25,18 +25,22 @@ test('updated copy is rendered and original method remains intact', () => {
   for (const text of strings(copy.method)) assert.ok(approved.includes(text), `Original method changed: ${text}`);
   assert.ok(plain.includes('gratuito di 30 minuti'));
   assert.ok(plain.includes('online oppure in presenza da concordare, senza obbligo di proseguire'));
-  // Offer structure approved 11–12/12/2026 is public; prices, founder terms and guarantee are not.
+  // Offer structure approved 11–12/12/2026 is public; prices and founder terms are not.
+  // The accompaniment guarantee is public since 29/12/2026, only in its approved section.
   assert.ok(plain.includes('sei incontri di 50–60 minuti, distribuiti nell’arco di dieci settimane'));
-  assert.doesNotMatch(plain, /Pilot|pilota|6 settimane|€|\b(?:330|660|700)\b|1[.,]100|cinque partecipanti|Prezzo di lancio|fondatore|incontri aggiuntivi|rate\b/);
+  assert.doesNotMatch(plain, /Pilot|pilota|6 settimane|€|\b(?:330|660|700)\b|1[.,]100|cinque partecipanti|Prezzo di lancio|fondatore|rate\b/);
+  const guarantee = main.match(/<section\b[^>]*id="garanzia"[\s\S]*?<\/section>/)[0];
+  assert.equal((plain.match(/incontri aggiuntivi/g) || []).length, 1);
+  assert.ok(decode(guarantee.replace(/<[^>]+>/g, '')).includes(copy.guarantee.paragraphs[0]));
 });
-test('one H1, exactly ten H2s in approved order; method H3s, semantic inclusions and FAQs', () => {
+test('one H1, exactly eleven H2s in approved order; method H3s, semantic inclusions and FAQs', () => {
   assert.equal((main.match(/<h1\b/g) || []).length, 1);
   const headings = [...main.matchAll(/<h2\b[^>]*>(.*?)<\/h2>/g)].map(m => decode(m[1]));
-  assert.deepEqual(headings, [copy.situations.title, copy.definition.title, copy.includes.title, copy.method.title, copy.boundaries.title, 'Durata, modalità e costi', copy.author.title, copy.request.title, 'Domande frequenti', copy.closing.title]);
+  assert.deepEqual(headings, [copy.situations.title, copy.definition.title, copy.includes.title, copy.method.title, copy.boundaries.title, 'Durata, modalità e costi', copy.guarantee.title, copy.author.title, copy.request.title, 'Domande frequenti', copy.closing.title]);
   assert.equal((main.match(/<summary\b/g) || []).length, 10);
   assert.equal((main.match(/<dt\b/g) || []).length, 6);
   for (const step of copy.method.steps) assert.ok(main.includes(`<h3>${step.title}</h3>`));
-  for (const id of ['come-lavoriamo', 'prezzo', 'richiesta']) assert.ok(main.includes(`id="${id}"`));
+  for (const id of ['come-lavoriamo', 'prezzo', 'garanzia', 'richiesta']) assert.ok(main.includes(`id="${id}"`));
 });
 test('approved absolute SEO title, canonical, descriptions, robots and social metadata', () => {
   assert.ok(html.includes('<title>Percorso di mental coaching individuale | Moreno Funari</title>'));

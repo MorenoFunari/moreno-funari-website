@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { Metadata } from "next";
 
 import { Container } from "@/components/ui/container";
@@ -99,6 +100,10 @@ export default function ConfrontoPage() {
           title="Richiedi il primo incontro"
           variant="embedded"
         />
+        <p className={styles.ctaCopy}>
+          Se dopo il primo incontro scegli di proseguire, il percorso ha una{" "}
+          <Link href="/percorsi#garanzia">garanzia di accompagnamento</Link>.
+        </p>
       </Container>
     </main>
   );

@@ -102,6 +102,11 @@ export default function PercorsiPage() {
         <ButtonLink href="#richiesta">Richiedi un CONFRONTO</ButtonLink>
       </Container>
 
+      <Container as="section" id="garanzia" className={styles.section} aria-labelledby="garanzia-title">
+        <SectionHeading id="garanzia-title" title={copy.guarantee.title} />
+        <div className={styles.copy}><Paragraphs items={copy.guarantee.paragraphs} /></div>
+      </Container>
+
       <Container as="section" className={styles.section} aria-labelledby="moreno-title">
         <SectionHeading id="moreno-title" title={copy.author.title} />
         <div className={styles.copy}><Paragraphs items={copy.author.paragraphs} /></div>

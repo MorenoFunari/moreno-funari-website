@@ -1,4 +1,4 @@
-// Offer structure approved 11–12 December 2026 (no public prices or guarantee); narrative and method retained.
+// Offer structure approved 11–12 December 2026 (no public prices); guarantee approved for publication 29 December 2026; narrative and method retained.
 export const percorsiContent = {
   hero: {
     title: "Quando hai troppe cose in testa, da dove cominci?",
@@ -68,6 +68,16 @@ export const percorsiContent = {
       "Non decido io al posto tuo.",
       "Non è pensato per renderti dipendente dal coach: l’autonomia fa parte dell’obiettivo.",
       "Non è psicologia, psicoterapia o medicina, e non le sostituisce quando sono necessarie.",
+    ],
+  },
+  guarantee: {
+    title: "Garanzia di accompagnamento",
+    paragraphs: [
+      "Se segui il percorso, cioè partecipi agli incontri concordati e fai gli esercizi tra un incontro e l'altro, e alla fine non è emerso un passo concreto e sostenibile verso l'obiettivo che abbiamo definito insieme, ti offro fino a due incontri aggiuntivi gratuiti, di 50–60 minuti ciascuno, entro 30 giorni.",
+      "Il secondo solo se serve.",
+      "Se un incontro salta per un motivo giustificato, se ne tiene conto.",
+      "Non è una promessa di risultato: è il mio impegno a non lasciarti a metà.",
+      "La garanzia non limita i diritti che hai come consumatore.",
     ],
   },
   author: {
