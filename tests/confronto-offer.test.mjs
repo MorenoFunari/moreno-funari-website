@@ -19,7 +19,10 @@ test('all built commercial pages and metadata exclude the retired Pilot offer', 
     // Legal disclosures are retained; they are not commercial offers.
     if (relative(root, path) === 'privacy-policy.html') continue;
     const html = readFileSync(path, 'utf8');
-    assert.doesNotMatch(visible(html), /\bpilot\b|pilota|massimo (?:3|tre) (?:posti|persone|partecipanti)|€|offerta fondatore|incontri aggiuntivi gratuiti|garanzia di accompagnamento/i, relative(root, path));
+    assert.doesNotMatch(visible(html), /\bpilot\b|pilota|massimo (?:3|tre) (?:posti|persone|partecipanti)|€|offerta fondatore/i, relative(root, path));
+    // Guarantee approved 29/12/2026: full text only on /percorsi, one pointer line only on /confronto.
+    const guarantee = { 'percorsi.html': null, 'confronto.html': /incontri aggiuntivi gratuiti/i }[relative(root, path)];
+    if (guarantee !== null) assert.doesNotMatch(visible(html), guarantee ?? /incontri aggiuntivi gratuiti|garanzia di accompagnamento/i, relative(root, path));
     for (const meta of html.matchAll(/<meta\b[^>]*content="([^"]*)"[^>]*>/g)) {
       assert.doesNotMatch(meta[1], /\bpilot\b|pilota|€/i, relative(root, path));
     }
@@ -61,6 +64,11 @@ test('approved CONFRONTO copy and Home CTA destinations are rendered exactly', (
     'Non serve inserire informazioni sulla salute.',
     'Richiedi il primo incontro',
   ]) assert.ok(text.includes(expected), expected);
+  assert.ok(html.replace(/<[^>]*>/g, '').includes('Se dopo il primo incontro scegli di proseguire, il percorso ha una garanzia di accompagnamento.'));
+  const pointer = [...html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>garanzia di accompagnamento<\/a>/g)];
+  assert.deepEqual(pointer.map(link => link[1]), ['/percorsi#garanzia']);
+  assert.ok(readFileSync(join(root, 'percorsi.html'), 'utf8').includes('id="garanzia"'));
+  assert.ok(html.indexOf('id="lascia-dati"') < html.indexOf('garanzia di accompagnamento</a>'));
   assert.ok(html.includes('<title>CONFRONTO, primo incontro conoscitivo gratuito | Moreno Funari Mental Coach</title>'));
   assert.ok(html.includes('name="description" content="30 minuti, online o di persona, per capire meglio la situazione che stai vivendo. Gratuito e senza obbligo di proseguire."'));
   const phone = html.match(/<input[^>]*name="phone"[^>]*>/)[0];
