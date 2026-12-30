@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { brevoApiKey } from "@/lib/brevo-env";
 
 export const runtime = "nodejs";
 
@@ -65,7 +66,7 @@ export async function POST(request: Request) {
     payload.tipo_richiesta !== "percorso_pagamento" || payload.origine !== "/percorsi"
   ) return reply(400);
 
-  const apiKey = process.env.BREVO_API_KEY;
+  const apiKey = brevoApiKey();
   const recipient = process.env.PERCORSI_NOTIFICATION_TO || process.env.LEAD_NOTIFICATION_TO || "info@morenofunari.it";
   const sender = process.env.BREVO_SENDER_EMAIL;
   if (!apiKey || !sender) return reply(503);

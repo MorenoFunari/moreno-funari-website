@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
+import { brevoApiKey } from "@/lib/brevo-env";
 
 const brevoContactsEndpoint = "https://api.brevo.com/v3/contacts";
 const brevoTransactionalEmailEndpoint = "https://api.brevo.com/v3/smtp/email";
@@ -219,7 +220,7 @@ export async function POST(request: Request) {
     return jsonError("Missing required fields.", 400);
   }
 
-  const apiKey = process.env.BREVO_API_KEY;
+  const apiKey = brevoApiKey();
   const listIdValue = process.env.BREVO_LIST_ID_PILOT;
   const listId = listIdValue ? Number.parseInt(listIdValue, 10) : NaN;
 

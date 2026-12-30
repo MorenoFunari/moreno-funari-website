@@ -1,5 +1,6 @@
 import { createHash, randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
+import { brevoApiKey } from "@/lib/brevo-env";
 
 const brevoContactsEndpoint = "https://api.brevo.com/v3/contacts";
 const brevoTransactionalEmailEndpoint = "https://api.brevo.com/v3/smtp/email";
@@ -169,7 +170,7 @@ export async function POST(request: Request) {
 }
 
 async function deliver(email: string, name: string, requestId: string, marketing: boolean) {
-  const apiKey = process.env.BREVO_API_KEY;
+  const apiKey = brevoApiKey();
 
   if (!apiKey) {
     console.error("PASSO lead capture is missing BREVO_API_KEY.");
