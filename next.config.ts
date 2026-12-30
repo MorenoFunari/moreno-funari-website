@@ -44,7 +44,16 @@ const securityHeaders = [
   },
 ];
 
+// OCZ-01: Vercel previews must never be indexed nor feed the real GA4 property.
+const deploymentEnv = process.env.VERCEL_ENV ?? "";
+const previewHeaders = deploymentEnv === "preview"
+  ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }]
+  : [];
+
 const nextConfig: NextConfig = {
+  env: {
+    NEXT_PUBLIC_DEPLOYMENT_ENV: deploymentEnv,
+  },
   async redirects() {
     return [
       {
@@ -69,7 +78,7 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/(.*)",
-        headers: securityHeaders,
+        headers: [...securityHeaders, ...previewHeaders],
       },
       {
         source: "/documents/un-passo-possibile-moreno-funari.pdf",

@@ -56,7 +56,8 @@ export async function getPublishedBlogSlugs(): Promise<string[]> {
 }
 
 export function shouldIncludeLocalUnpublishedPosts(): boolean {
-  return process.env.NODE_ENV === "development";
+  // OCZ-01: drafts are also visible in Vercel previews (never indexed there).
+  return process.env.NODE_ENV === "development" || process.env.VERCEL_ENV === "preview";
 }
 
 export function isUnpublishedBlogPost(post: BlogPostSummary): boolean {

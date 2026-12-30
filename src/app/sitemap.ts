@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { athletePublicationReady, athletePath } from "@/config/giovani-atleti";
+import { oczConfig, oczPath } from "@/config/ocz";
 import { toAbsoluteUrl } from "@/config/seo";
 import { getPublishedBlogPosts } from "@/lib/blog/blog-content";
 import { editorialDateToIso } from "@/lib/blog/blog-date";
@@ -28,7 +29,8 @@ const staticRoutes = [
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const posts = await getPublishedBlogPosts();
-  const routes = athletePublicationReady ? [...staticRoutes, athletePath] : staticRoutes;
+  const routes: string[] = athletePublicationReady ? [...staticRoutes, athletePath] : [...staticRoutes];
+  if (oczConfig.published) routes.push(oczPath);
   const staticEntries = routes.map((route) => ({
     url: toAbsoluteUrl(route === "" ? "/" : route),
   }));
