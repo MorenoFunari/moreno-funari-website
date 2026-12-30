@@ -7,7 +7,6 @@ import { googleCalendarUrl, oczConfig, oczPath, oczSession, oczVisible, sessionL
 import { oczPageMetadata } from "@/lib/ocz/metadata";
 
 import Image from "next/image";
-import { PhotoCredit } from "../co-brand";
 import styles from "../page.module.css";
 import { ThanksActions } from "./thanks-actions";
 
@@ -55,7 +54,6 @@ export default async function OczThanksPage({ searchParams }: Props) {
             <p className={styles.simulatedDark}>Questa è una prova: nessun dato è stato salvato e nessuna email è stata inviata.</p>
           ) : null}
           </div>
-          <PhotoCredit className={styles.heroCredit} image={oczConfig.images.hero} />
         </Container>
       </section>
       <section className={styles.section}>

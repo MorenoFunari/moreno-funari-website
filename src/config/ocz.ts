@@ -31,7 +31,8 @@ export type OczHost = {
   photo: string | null;
 };
 
-export type OczImage = { src: string; alt: string; credit: string; source: string; license: string; licenseUrl: string };
+/** source/license are an internal record: the licence needs no visible credit. */
+export type OczImage = { src: string; alt: string; source: string; license: string; licenseUrl: string };
 
 export const oczPath = "/oltre-la-comfort-zone" as const;
 
@@ -110,23 +111,21 @@ export const oczConfig = {
     mfEmail: { src: "/images/brand/logo-mf-horizontal.png", alt: "Moreno Funari Mental Coach", width: 2172, height: 724 },
     aleSeven: { src: "/images/ocz/aleseven-logo.jpg", alt: "AleSeven", width: 640, height: 639 },
   },
-  /** Licensed photos (Wikimedia Commons, CC BY-SA 4.0): credit must stay visible next to them. */
+  /** CC0 photos from ISO Republic (commercial use, no attribution required); sources kept for the record only. */
   images: {
     hero: {
-      src: "/images/ocz/sentiero-nebbia.jpg",
-      alt: "Un sentiero tra l’erba alta che entra nella nebbia del mattino",
-      credit: "Foto: Jakub Hałun",
-      source: "https://commons.wikimedia.org/wiki/File:20200809_%C5%9Acie%C5%BCka_rowerowa_nad_Wis%C5%82%C4%85_w_Krakowie,_w_porannej_mgle_0610_3487.jpg",
-      license: "CC BY-SA 4.0",
-      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/deed.it",
+      src: "/images/ocz/orizzonte-nebbia.jpg",
+      alt: "Crinali di montagna nella foschia, con la luce dell’alba all’orizzonte",
+      source: "https://isorepublic.com/photo/misty-landscape/",
+      license: "CC0",
+      licenseUrl: "https://isorepublic.com/license/",
     },
     course: {
-      src: "/images/ocz/sentiero-alba.jpg",
-      alt: "Un sentiero di montagna che va verso l’alba",
-      credit: "Foto: Diego Delso",
-      source: "https://commons.wikimedia.org/wiki/File:Hochries,_Alpes_del_Chiemgau,_Alemania,_2024-10-19,_DD_34-36_HDR.jpg",
-      license: "CC BY-SA 4.0",
-      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/deed.it",
+      src: "/images/ocz/valle-nebbia.jpg",
+      alt: "Una valle di montagna con la nebbia del mattino che sale tra gli abeti",
+      source: "https://isorepublic.com/photo/morning-mist/",
+      license: "CC0",
+      licenseUrl: "https://isorepublic.com/license/",
     },
   },
   /** AleSeven palette read from aleseven.it (30/12/2026); used only in the co-brand marks. */

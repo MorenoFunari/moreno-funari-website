@@ -124,22 +124,14 @@ L'invito WhatsApp della pagina di ringraziamento usa `utm_content=invito_amico`.
 
 **Loghi.** La testata affianca, su riquadri identici, il logo verticale MF del sito e il logo ufficiale AleSeven. Quest'ultimo è il file originale preso da aleseven.it (`public/images/ocz/aleseven-logo.jpg`), solo ridimensionato. Nelle Preview il logo AleSeven è visibile; in produzione compare solo quando `aleSevenLogoAuthorized` vale `true`, cioè dopo la conferma scritta di Alessio. Fino ad allora al suo posto c'è la sola parola «AleSeven».
 
-**Immagini evocative.** Vengono da Wikimedia Commons, licenza CC BY-SA 4.0. Sono ridimensionate senza altre modifiche e il credito resta visibile accanto a ciascuna:
+**Immagini evocative (sostituite il 30/12/2026).** Le foto Wikimedia (CC BY-SA 4.0, con credito visibile) sono state rimosse. Le nuove foto vengono da ISO Republic, con licenza CC0: uso personale e commerciale «without purchase, permission, or giving attribution» (https://isorepublic.com/license/). La licenza è verificata anche sulla pagina di ciascuna foto («CC0. No attribution.»). Le foto sono solo ridimensionate a 2400 px di larghezza, senza altre modifiche, e non hanno didascalie visibili. Il registro delle fonti è questo e, nel codice, `oczConfig.images`.
 
-| Immagine | File | Autore | Fonte |
-|---|---|---|---|
-| Hero, sentiero nella nebbia | `sentiero-nebbia.jpg` | Jakub Hałun | [File:20200809 Ścieżka rowerowa nad Wisłą w Krakowie, w porannej mgle 0610 3487.jpg](https://commons.wikimedia.org/wiki/File:20200809_%C5%9Acie%C5%BCka_rowerowa_nad_Wis%C5%82%C4%85_w_Krakowie,_w_porannej_mgle_0610_3487.jpg) |
-| Corso, sentiero verso l'alba | `sentiero-alba.jpg` | Diego Delso | [File:Hochries, Alpes del Chiemgau, Alemania, 2024-10-19, DD 34-36 HDR.jpg](https://commons.wikimedia.org/wiki/File:Hochries,_Alpes_del_Chiemgau,_Alemania,_2024-10-19,_DD_34-36_HDR.jpg) |
+| Uso | File | Foto originale | Pagina e licenza | Originale | Scaricata |
+|---|---|---|---|---|---|
+| Hero landing e ringraziamento | `public/images/ocz/orizzonte-nebbia.jpg` | Misty Landscape | https://isorepublic.com/photo/misty-landscape/ (CC0) | 5000 × 3333 | 30/12/2026 |
+| Hero corso | `public/images/ocz/valle-nebbia.jpg` | Morning Mist | https://isorepublic.com/photo/morning-mist/ (CC0) | 5026 × 3353 | 30/12/2026 |
 
-**Sostituzione prevista (31/12/2026, da completare).** Le foto Wikimedia vanno sostituite con immagini utilizzabili commercialmente senza attribuzione. Scelte da ISO Republic, licenza CC0 («free for personal and commercial use… without purchase, permission, or giving attribution», https://isorepublic.com/license/), verificata sulla pagina di ciascuna foto («CC0. No attribution.»):
-
-| Uso | Foto | Pagina | Dimensioni originali |
-|---|---|---|---|
-| Hero landing e ringraziamento | Misty Landscape | https://isorepublic.com/photo/misty-landscape/ | 5000 × 3333 |
-| Hero corso | Winding Road Forest | https://isorepublic.com/photo/winding-road-forest/ | 4460 × 2973 |
-| Alternativa | Morning Mist | https://isorepublic.com/photo/morning-mist/ | 5026 × 3353 |
-
-Il download automatico dei file originali non è stato eseguito. Dopo la sostituzione, il credito visibile va rimosso; fonte, licenza e data di download restano in questa tabella. Unsplash, Pexels e StockSnap rispondono con una verifica anti-bot, che non è stata aggirata.
+Unsplash, Pexels e StockSnap rispondono con una verifica anti-bot, che non è stata aggirata.
 
 **Testata e footer.** Le pagine sotto `/oltre-la-comfort-zone` non mostrano l'header, il menu e il footer standard del sito (`SiteChromeGate` in `src/components/layout/site-shell.tsx`, attivo solo finché `oczVisible()`). Al loro posto: la testata co-brand (`layout.tsx`), con i loghi che riportano alla landing, e un footer con anteprima, corso, privacy delle anteprime, annullamento, Privacy e Cookie Policy del sito, P.IVA e preferenze cookie.
 

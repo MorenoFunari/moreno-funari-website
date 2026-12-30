@@ -13,7 +13,7 @@ import { signupMode } from "@/lib/ocz/core";
 import { oczPageMetadata } from "@/lib/ocz/metadata";
 import { oczEventsJsonLd } from "@/lib/ocz/structured-data";
 
-import { HostCards, Pending, PhotoCredit } from "./co-brand";
+import { HostCards, Pending } from "./co-brand";
 import { OczSignupForm } from "./ocz-signup-form";
 import styles from "./page.module.css";
 
@@ -110,7 +110,6 @@ export default function OczPage() {
               <p className={styles.heroMeta}>Due serate, scegli tu · 40 minuti · Porta un foglio e una penna</p>
             </div>
           </div>
-          <PhotoCredit className={styles.heroCredit} image={hero} />
         </Container>
       </section>
 

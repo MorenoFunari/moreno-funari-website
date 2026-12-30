@@ -11,7 +11,7 @@ import { oczPageMetadata } from "@/lib/ocz/metadata";
 
 import Image from "next/image";
 
-import { HostCards, Pending, PhotoCredit } from "../co-brand";
+import { HostCards, Pending } from "../co-brand";
 import styles from "../page.module.css";
 import { CourseInterestForm } from "./course-interest-form";
 
@@ -60,7 +60,6 @@ export default function OczCoursePage() {
             {showPending ? <li className={styles.factPending}>Prezzo: da definire, non pubblicato</li> : null}
           </ul>
           </div>
-          <PhotoCredit className={styles.heroCredit} image={oczConfig.images.course} />
         </Container>
       </section>
 

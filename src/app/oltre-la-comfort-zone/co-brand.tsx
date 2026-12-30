@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import { AnalyticsPreferencesButton } from "@/components/analytics/analytics-preferences-button";
 import { Container } from "@/components/ui/container";
-import { oczConfig, oczPath, type OczHost, type OczImage } from "@/config/ocz";
+import { oczConfig, oczPath, type OczHost } from "@/config/ocz";
 import { siteConfig } from "@/config/site";
 
 import styles from "./page.module.css";
@@ -124,14 +124,5 @@ export function HostCards({ showPending }: { showPending: boolean }) {
         </article>
       ))}
     </div>
-  );
-}
-
-export function PhotoCredit({ image, className }: { image: OczImage; className?: string }) {
-  return (
-    <p className={`${styles.photoCredit} ${className ?? ""}`}>
-      <a href={image.source} rel="noopener noreferrer" target="_blank">{image.credit}</a>, licenza{" "}
-      <a href={image.licenseUrl} rel="license noopener noreferrer" target="_blank">{image.license}</a>, via Wikimedia Commons
-    </p>
   );
 }
