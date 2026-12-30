@@ -23,7 +23,7 @@ type Props = { searchParams: Promise<Record<string, string | string[] | undefine
 const prepare = [
   "Un foglio e una penna: l’esercizio si fa a mano.",
   "40 minuti in un posto tranquillo, senza interruzioni.",
-  "Il link YouTube che trovi nell’email di conferma (arriva anche nei promemoria).",
+  "Il link YouTube che ti abbiamo mandato con la conferma (lo ritrovi anche nei promemoria).",
   "Una situazione concreta a cui stai pensando in questo periodo.",
 ];
 
@@ -40,13 +40,14 @@ export default async function OczThanksPage({ searchParams }: Props) {
       <section className={styles.thanksHero}>
         <Container className={styles.narrow}>
           <p className={styles.eyebrow}>{oczConfig.projectName}</p>
-          <h1>{simulated ? "Iscrizione simulata" : params.cambio === "1" ? "Serata aggiornata" : "Il tuo posto è prenotato"}</h1>
+          <h1>{simulated ? "Iscrizione simulata" : params.cambio === "1" ? "Serata aggiornata" : <>Ti aspettiamo <span>in diretta</span></>}</h1>
           {session ? (
             <p className={styles.lead}>
-              Ci vediamo {sessionLabel(session)}, in diretta su YouTube.
+              Il tuo posto è prenotato: ci vediamo {sessionLabel(session)}, in diretta su YouTube.
               {params.gia === "1" ? " L’iscrizione a questa serata c’era già: ti abbiamo rimandato la conferma." : null}
             </p>
           ) : null}
+          <p className={styles.signature}>Alessio e Moreno</p>
           {simulated ? (
             <p className={styles.simulatedDark}>Questa è una prova: nessun dato è stato salvato e nessuna email è stata inviata.</p>
           ) : null}
@@ -66,7 +67,7 @@ export default async function OczThanksPage({ searchParams }: Props) {
               {prepare.map((item) => <li key={item}>{item}</li>)}
             </ul>
             <p className={styles.small}>
-              Controlla la posta: trovi la conferma con il link alla diretta (se non la vedi, guarda nello spam). Ti scriviamo di nuovo il giorno prima e un’ora prima.
+              Controlla la posta: ti abbiamo mandato la conferma con il link alla diretta (se non la vedi, guarda nello spam). Ti scriviamo di nuovo il giorno prima e un’ora prima.
               Per cambiare serata iscriviti di nuovo con la stessa email; per annullare usa il link nella conferma.
             </p>
             <p><Link href={oczPath}>Torna alla pagina dell’anteprima</Link></p>

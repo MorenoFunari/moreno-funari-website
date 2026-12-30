@@ -25,7 +25,7 @@ export function ThanksActions({ sessionId, icsUrl, googleUrl, whatsappUrl }: Pro
       ) : null}
       <div className={styles.actionGroup}>
         <h2>Invita un amico</h2>
-        <p>C’è qualcuno a cui farebbe bene fare il punto con te? Mandagli l’invito già scritto.</p>
+        <p>C’è qualcuno a cui farebbe bene fare il punto con te? Ti abbiamo preparato l’invito già scritto.</p>
         <a className={styles.whatsapp} href={whatsappUrl} onClick={() => trackOcz("whatsappShare", { ocz_session: session })} rel="noopener noreferrer" target="_blank">
           Invita su WhatsApp
         </a>

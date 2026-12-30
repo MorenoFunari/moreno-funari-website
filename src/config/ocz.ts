@@ -24,10 +24,14 @@ export type OczSession = {
 export type OczHost = {
   name: string;
   displayName: string;
+  brand: string;
   role: string;
   bio: string;
   confirmed: boolean;
+  photo: string | null;
 };
+
+export type OczImage = { src: string; alt: string; credit: string; source: string; license: string; licenseUrl: string };
 
 export const oczPath = "/oltre-la-comfort-zone" as const;
 
@@ -75,29 +79,66 @@ export const oczConfig = {
     programConfirmed: false,
   },
   recordingAvailable: null as boolean | null,
+  /** Listed in alphabetical order: no implicit hierarchy between the two hosts. */
   hosts: [
     {
-      name: "Moreno Funari",
-      displayName: "Moreno Funari",
-      role: "Mental coach",
-      bio: "Lavora con chi è alle prese con blocchi, decisioni rimandate e pressione.",
-      confirmed: true,
-    },
-    {
       name: "Alessio Micheli",
-      displayName: "Alessio Micheli · AleSeven",
+      displayName: "Alessio Micheli",
+      brand: "AleSeven",
       role: "Consulente della ripartenza",
       bio: "Da oltre vent’anni accompagna imprenditori e professionisti che devono ripartire.",
       confirmed: false,
+      /** Real, authorized photo only. Null until Alessio sends it. */
+      photo: null as string | null,
+    },
+    {
+      name: "Moreno Funari",
+      displayName: "Moreno Funari",
+      brand: "Moreno Funari Mental Coach",
+      role: "Mental coach",
+      bio: "Lavora con chi è alle prese con blocchi, decisioni rimandate e pressione.",
+      confirmed: true,
+      photo: "/images/moreno/moreno-about-outdoor.webp" as string | null,
     },
   ] satisfies OczHost[],
+  /** What is still needed for Alessio's photo (shown in the empty frame outside production). */
+  hostPhotoSpec: "Foto di Alessio da ricevere: ritratto reale e recente, non ritoccato con AI, verticale 4:5, almeno 1200 × 1500 px, JPG, con autorizzazione scritta all’uso su sito, email e social.",
+  /** Official logos: MF from the site, AleSeven from aleseven.it (original file, only resized). */
+  logos: {
+    mf: { src: "/images/brand/logo-mf-vertical.png", alt: "Moreno Funari Mental Coach", width: 1122, height: 1402 },
+    /** Horizontal version for the email header, where a small vertical logo is unreadable. */
+    mfEmail: { src: "/images/brand/logo-mf-horizontal.png", alt: "Moreno Funari Mental Coach", width: 2172, height: 724 },
+    aleSeven: { src: "/images/ocz/aleseven-logo.jpg", alt: "AleSeven", width: 640, height: 639 },
+  },
+  /** Licensed photos (Wikimedia Commons, CC BY-SA 4.0): credit must stay visible next to them. */
+  images: {
+    hero: {
+      src: "/images/ocz/sentiero-nebbia.jpg",
+      alt: "Un sentiero tra l’erba alta che entra nella nebbia del mattino",
+      credit: "Foto: Jakub Hałun",
+      source: "https://commons.wikimedia.org/wiki/File:20200809_%C5%9Acie%C5%BCka_rowerowa_nad_Wis%C5%82%C4%85_w_Krakowie,_w_porannej_mgle_0610_3487.jpg",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/deed.it",
+    },
+    course: {
+      src: "/images/ocz/sentiero-alba.jpg",
+      alt: "Un sentiero di montagna che va verso l’alba",
+      credit: "Foto: Diego Delso",
+      source: "https://commons.wikimedia.org/wiki/File:Hochries,_Alpes_del_Chiemgau,_Alemania,_2024-10-19,_DD_34-36_HDR.jpg",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/deed.it",
+    },
+  },
   /** AleSeven palette read from aleseven.it (30/12/2026); used only in the co-brand marks. */
   aleSeven: {
     name: "AleSeven",
     url: "https://aleseven.it",
     colors: { ink: "#3c3c3c", accent: "#e49385", paper: "#f6f3f1" },
   },
-  /** AleSeven logo: only after Alessio's written authorization. */
+  /**
+   * AleSeven logo: official file shown in previews (owner's instruction of
+   * 30/12/2026); in production only once Alessio confirms in writing.
+   */
   aleSevenLogoAuthorized: false,
   reminders: {
     /** Hours before the start for the «day before» reminder. */
@@ -201,7 +242,9 @@ export function oczPublicationBlockers() {
   if (oczConfig.recordingAvailable === null) blockers.push("Disponibilità della registrazione");
   for (const host of oczConfig.hosts as readonly OczHost[]) {
     if (!host.confirmed) blockers.push(`Presentazione di ${host.name}`);
+    if (!host.photo) blockers.push(`Foto autorizzata di ${host.name}`);
   }
+  if (!oczConfig.aleSevenLogoAuthorized) blockers.push("Conferma scritta di Alessio sull’uso del logo AleSeven");
   if (oczConfig.privacy.status !== "approvata") blockers.push("Informativa e caselle privacy approvate");
   return blockers;
 }

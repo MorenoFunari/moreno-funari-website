@@ -119,3 +119,20 @@ L'invito WhatsApp della pagina di ringraziamento usa `utm_content=invito_amico`.
 4. Impostare `published: true`, ritirare la bozza degli articoli e fare il merge solo con autorizzazione.
 
 **Ripristino:** togliere `OCZ_SIGNUP_MODE` (iscrizioni chiuse subito) oppure riportare `published: false` e ridistribuire.
+
+## Identità condivisa e materiali visivi (30/12/2026)
+
+**Loghi.** La testata affianca, su riquadri identici, il logo verticale MF del sito e il logo ufficiale AleSeven. Quest'ultimo è il file originale preso da aleseven.it (`public/images/ocz/aleseven-logo.jpg`), solo ridimensionato. Nelle Preview il logo AleSeven è visibile; in produzione compare solo quando `aleSevenLogoAuthorized` vale `true`, cioè dopo la conferma scritta di Alessio. Fino ad allora al suo posto c'è la sola parola «AleSeven».
+
+**Immagini evocative.** Vengono da Wikimedia Commons, licenza CC BY-SA 4.0. Sono ridimensionate senza altre modifiche e il credito resta visibile accanto a ciascuna:
+
+| Immagine | File | Autore | Fonte |
+|---|---|---|---|
+| Hero, sentiero nella nebbia | `sentiero-nebbia.jpg` | Jakub Hałun | [File:20200809 Ścieżka rowerowa nad Wisłą w Krakowie, w porannej mgle 0610 3487.jpg](https://commons.wikimedia.org/wiki/File:20200809_%C5%9Acie%C5%BCka_rowerowa_nad_Wis%C5%82%C4%85_w_Krakowie,_w_porannej_mgle_0610_3487.jpg) |
+| Corso, sentiero verso l'alba | `sentiero-alba.jpg` | Diego Delso | [File:Hochries, Alpes del Chiemgau, Alemania, 2024-10-19, DD 34-36 HDR.jpg](https://commons.wikimedia.org/wiki/File:Hochries,_Alpes_del_Chiemgau,_Alemania,_2024-10-19,_DD_34-36_HDR.jpg) |
+
+Le immagini di condivisione social non usano foto: mostrano i due loghi a pari dimensione.
+
+**Relatori.** Sono presentati in ordine alfabetico, con riquadri foto identici. La foto di Alessio resta vuota finché non arriva un ritratto reale e autorizzato: verticale 4:5, almeno 1200 × 1500 px, non ritoccato con AI. Le foto presenti su aleseven.it non sono usate, perché manca un'autorizzazione all'uso.
+
+**Voce.** I testi sono scritti al plurale («Abbiamo pensato», «Ti accompagneremo», «Insieme») e le email sono firmate «Alessio e Moreno».

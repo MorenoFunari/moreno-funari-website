@@ -141,11 +141,16 @@ export type EmailContent = { subject: string; html: string; text: string };
 const button = (href: string, label: string) =>
   `<a href="${escapeHtml(href)}" style="display:inline-block;background:#071c2d;color:#fffdf8;text-decoration:none;font-weight:bold;padding:12px 20px;border-radius:8px">${escapeHtml(label)}</a>`;
 
-function layout(paragraphs: string[], footer: string[]) {
+const logoCell = (siteUrl: string, logo: { src: string; alt: string }, height: number) =>
+  `<td style="width:50%;text-align:center;padding:14px 8px;background:#ffffff"><img src="${escapeHtml(siteUrl + logo.src)}" alt="${escapeHtml(logo.alt)}" height="${height}" style="height:${height}px;width:auto;border:0"></td>`;
+
+function layout(paragraphs: string[], footer: string[], siteUrl: string) {
   const html = `<!doctype html><html lang="it"><body style="margin:0;background:#f5f1e8;font-family:Arial,Helvetica,sans-serif;color:#263538">`
     + `<div style="max-width:560px;margin:0 auto;background:#fffdf8">`
-    + `<div style="background:#071c2d;padding:20px 24px;color:#fffdf8;font-size:13px;letter-spacing:.06em;text-transform:uppercase">`
-    + `<strong style="color:#b7d52a">${escapeHtml(oczConfig.projectName)}</strong><br>Moreno Funari <span style="color:#e49385">×</span> AleSeven</div>`
+    + `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;border-bottom:1px solid #e6e1d6"><tr>`
+    + logoCell(siteUrl, oczConfig.logos.mfEmail, 44) + logoCell(siteUrl, oczConfig.logos.aleSeven, 72) + `</tr></table>`
+    + `<div style="background:#071c2d;padding:16px 24px;color:#fffdf8;font-size:13px;letter-spacing:.06em;text-transform:uppercase;border-bottom:4px solid #b7d52a">`
+    + `<strong style="color:#b7d52a">${escapeHtml(oczConfig.projectName)}</strong><br>Un progetto di Moreno Funari <span style="color:#e49385">×</span> AleSeven</div>`
     + `<div style="padding:8px 24px 28px">`
     + paragraphs.map((p) => `<p style="font-size:16px;line-height:1.6;margin:16px 0">${p}</p>`).join("")
     + `<hr style="border:0;border-top:1px solid #d8dfd6;margin:28px 0 16px">`
@@ -181,9 +186,9 @@ export function confirmationEmail({ name, session, siteUrl, cancel }: { name: st
     `<strong>${escapeHtml(sessionLabel(session))}</strong> · diretta su YouTube, circa ${session.durationMinutes} minuti.`,
     linkLine(session),
     `<a href="${escapeHtml(`${siteUrl}${oczPath}/calendario/${session.id}.ics`)}" style="color:#071c2d">Aggiungi la serata al calendario</a>`,
-    "Porta un foglio e una penna: faremo insieme un breve esercizio di autovalutazione su cinque aree della tua vita. Le tue risposte restano tue, non le raccogliamo.",
-    "A presto,<br>Moreno e Alessio",
-  ], footer(siteUrl, cancel));
+    "Porta un foglio e una penna: faremo insieme un breve esercizio di autovalutazione su cinque aree della tua vita. Le tue risposte restano tue, noi non le raccogliamo.",
+    "A presto,<br>Alessio e Moreno",
+  ], footer(siteUrl, cancel), siteUrl);
   return { subject: `Iscrizione confermata · ${oczConfig.previewTitle}, ${sessionLabel(session)}`, html, text };
 }
 
@@ -195,8 +200,8 @@ export function reminderEmail({ name, session, kind, siteUrl, cancel }: { name: 
     `ti ricordiamo che <strong>${when}</strong> ci vediamo in diretta per l’anteprima gratuita <strong>«${escapeHtml(oczConfig.previewTitle)}»</strong>.`,
     `<strong>${escapeHtml(sessionLabel(session))}</strong> · circa ${session.durationMinutes} minuti.`,
     linkLine(session),
-    "A presto,<br>Moreno e Alessio",
-  ], footer(siteUrl, cancel));
+    "A presto,<br>Alessio e Moreno",
+  ], footer(siteUrl, cancel), siteUrl);
   return { subject: `Promemoria: ${oczConfig.previewTitle} ${when}`, html, text };
 }
 
@@ -213,13 +218,13 @@ export function followUpEmail({ name, siteUrl, recordingUrl }: { name: string; s
     `grazie per aver partecipato a <strong>«${escapeHtml(oczConfig.previewTitle)}»</strong>.`,
     recordingUrl ? button(recordingUrl, "Rivedi la registrazione") : "La registrazione: [link da inserire, se prevista].",
     "Se hai fatto l’esercizio, hai già una prima mappa: cinque aree, cinque voti, un’area da cui partire. Tienila a portata di mano.",
-    `Per chi vuole andare più a fondo abbiamo preparato un corso di ${oczConfig.course.durationMinutes} minuti: dalla mappa al primo passo concreto.`,
+    `Per chi vuole andare più a fondo abbiamo pensato insieme un corso di ${oczConfig.course.durationMinutes} minuti: ti accompagneremo dalla mappa al primo passo concreto.`,
     button(`${siteUrl}${oczConfig.course.path}`, "Scopri il corso"),
-    "A presto,<br>Moreno e Alessio",
+    "A presto,<br>Alessio e Moreno",
   ], [
     "Ricevi questa email perché hai chiesto di ricevere informazioni sul corso Oltre la Comfort Zone.",
     "Non vuoi più riceverle? [Link di revoca da definire in Brevo] oppure scrivi a info@morenofunari.it.",
     `<a href="${escapeHtml(siteUrl + oczConfig.privacy.path)}" style="color:#071c2d">Informativa privacy</a> · Moreno Funari · info@morenofunari.it`,
-  ]);
+  ], siteUrl);
   return { subject: `Dopo la diretta · ${oczConfig.previewTitle}`, html, text };
 }

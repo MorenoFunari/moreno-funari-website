@@ -9,14 +9,16 @@ import { signupMode } from "@/lib/ocz/core";
 import { oczCourseJsonLd } from "@/lib/ocz/structured-data";
 import { oczPageMetadata } from "@/lib/ocz/metadata";
 
-import { CoBrandBar, Pending } from "../co-brand";
+import Image from "next/image";
+
+import { CoBrandBar, HostCards, Pending, PhotoCredit } from "../co-brand";
 import styles from "../page.module.css";
 import { CourseInterestForm } from "./course-interest-form";
 
 export const metadata: Metadata = oczPageMetadata({
   imageAlt: "Oltre la Comfort Zone · il corso: dalla mappa al primo passo",
   title: `Il corso · ${oczConfig.projectName} · Moreno Funari × AleSeven`,
-  description: `Dopo l’anteprima, ${oczConfig.course.durationMinutes} minuti per passare dalla mappa delle cinque aree a un primo passo concreto. Lasciaci la tua email: ti avvisiamo quando aprono le iscrizioni.`,
+  description: `Il corso di Moreno Funari e AleSeven: ${oczConfig.course.durationMinutes} minuti, insieme, per passare dalla mappa delle cinque aree a un primo passo concreto. Lasciaci la tua email: ti avvisiamo quando aprono le iscrizioni.`,
   path: oczConfig.course.path,
   absoluteTitle: true,
   noIndex: !oczConfig.published,
@@ -41,12 +43,15 @@ export default function OczCoursePage() {
     <main className={styles.page} id="main-content">
       <JsonLd data={oczCourseJsonLd()} />
       <CoBrandBar showPending={showPending} />
-      <section className={styles.courseHero} aria-labelledby="ocz-course-title">
+      <section className={`${styles.courseHero} ${styles.photoHero}`} aria-labelledby="ocz-course-title">
+        <div className={styles.heroImage}>
+          <Image alt={oczConfig.images.course.alt} fill priority sizes="100vw" src={oczConfig.images.course.src} />
+        </div>
         <Container className={styles.narrowWide}>
           <p className={styles.eyebrow}>{oczConfig.projectName} · il corso</p>
           <h1 id="ocz-course-title">Dalla mappa <span>al primo passo</span></h1>
           <p className={styles.lead}>
-            {oczConfig.course.durationMinutes} minuti con Moreno Funari e Alessio Micheli per trasformare quello che hai visto nell’anteprima in una scelta concreta.
+            Abbiamo pensato {oczConfig.course.durationMinutes} minuti, insieme, per trasformare quello che hai visto nell’anteprima in una scelta concreta. Ti accompagneremo dalla mappa al primo passo.
           </p>
           <ul className={styles.facts} aria-label="In breve">
             <li>{oczConfig.course.durationMinutes} minuti</li>
@@ -54,6 +59,9 @@ export default function OczCoursePage() {
             {showPending && !oczConfig.course.date ? <li className={styles.factPending}>Data: da definire</li> : null}
             {showPending ? <li className={styles.factPending}>Prezzo: da definire, non pubblicato</li> : null}
           </ul>
+        </Container>
+        <Container>
+          <PhotoCredit className={styles.heroCredit} image={oczConfig.images.course} />
         </Container>
       </section>
 
@@ -71,7 +79,7 @@ export default function OczCoursePage() {
             ))}
           </ol>
           <p className={styles.note}><Pending show={showPending && !oczConfig.course.programConfirmed}>programma e modalità da confermare</Pending></p>
-          <p className={styles.limits}>Non è una terapia e non promette risultati: è un lavoro pratico, guidato, sulle tue scelte.</p>
+          <p className={styles.limits}>Non è una terapia e non promettiamo risultati: è un lavoro pratico, che facciamo insieme, sulle tue scelte.</p>
         </Container>
       </section>
 
@@ -85,6 +93,14 @@ export default function OczCoursePage() {
           <p className={styles.note}>
             Non hai ancora visto l’anteprima? <Link href={oczPath}>Parti da lì: è gratuita</Link>.
           </p>
+        </Container>
+      </section>
+
+      <section className={styles.section} aria-labelledby="ocz-course-hosts">
+        <Container>
+          <p className={styles.kicker}>Chi ti accompagna</p>
+          <h2 id="ocz-course-hosts" className={styles.sectionTitle}>Lo conduciamo insieme</h2>
+          <HostCards showPending={showPending} />
         </Container>
       </section>
 

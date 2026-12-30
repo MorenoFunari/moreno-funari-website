@@ -4,8 +4,8 @@ import { oczConfig, oczPath, sessionEnd, type OczSession } from "@/config/ocz";
 import { toAbsoluteUrl } from "@/config/seo";
 
 const organizers = () => [
-  { "@type": "Person", name: "Moreno Funari", url: toAbsoluteUrl("/chi-sono") },
   { "@type": "Person", name: "Alessio Micheli", url: oczConfig.aleSeven.url },
+  { "@type": "Person", name: "Moreno Funari", url: toAbsoluteUrl("/chi-sono") },
 ];
 
 export function oczEventsJsonLd() {

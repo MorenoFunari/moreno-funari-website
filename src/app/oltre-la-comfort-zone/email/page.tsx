@@ -20,7 +20,8 @@ export const metadata: Metadata = createPageMetadata({
 export default function OczEmailPreviewPage() {
   if (process.env.VERCEL_ENV === "production") notFound();
   const session = oczConfig.sessions[0] as OczSession;
-  const siteUrl = "https://morenofunari.it";
+  // Relative URLs: logos and links resolve on this preview deployment.
+  const siteUrl = "";
   const cancel = cancelUrl(siteUrl, "x".repeat(32), "esempio@example.com", session.id);
   const emails = [
     { label: "Conferma di iscrizione (servizio)", content: confirmationEmail({ name: "Giulia", session, siteUrl, cancel }) },

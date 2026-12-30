@@ -4,6 +4,7 @@
   --ale-ink: #3c3c3c;
   --ale-accent: #e49385;
   --ale-paper: #f6f3f1;
+  --ocz-serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
   overflow-x: clip;
   background: var(--color-background);
   color: var(--color-text);
@@ -32,93 +33,135 @@
   opacity: 0.85;
 }
 
-/* Co-brand bar ------------------------------------------------------------ */
+/* Co-brand bar: the two official marks on identical tiles ------------------ */
 .coBrand {
   border-bottom: 1px solid var(--color-border);
-  background: var(--color-surface);
+  background: var(--ale-paper);
 }
 
 .coBrandInner {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-sm) var(--space-lg);
+  gap: var(--space-md) var(--space-xl);
   align-items: center;
-  justify-content: space-between;
-  padding-block: var(--space-sm);
+  padding-block: var(--space-md);
 }
 
-.coBrandProject {
-  color: var(--color-primary-strong);
-  font-size: var(--font-size-label);
-  font-weight: var(--font-weight-bold);
-  letter-spacing: var(--letter-spacing-eyebrow);
-  text-transform: uppercase;
-}
-
-.coBrandMarks {
+.brandPair {
   display: inline-flex;
-  flex-wrap: wrap;
   gap: var(--space-sm);
   align-items: center;
 }
 
-.coBrandMarks img {
-  width: auto;
-  height: 2.1rem;
+.brandTile {
+  display: grid;
+  place-items: center;
+  width: 5.5rem;
+  height: 5.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 0.35rem;
+  background: #ffffff;
 }
 
-.coBrandTimes {
-  color: var(--ale-accent);
-  font-size: 1.4rem;
-  font-weight: var(--font-weight-bold);
+.brandTile img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
-.aleMark {
-  display: inline-flex;
-  gap: 0.45rem;
-  align-items: center;
+/* The MF vertical logo has wide white margins: optical compensation only. */
+.brandTile img[data-logo="mf"] {
+  scale: 1.32;
+}
+
+.brandPairSmall .brandTile {
+  width: 4rem;
+  height: 4rem;
+}
+
+.brandTimes {
   color: var(--ale-ink);
-  font-family: Montserrat, var(--font-sans, inherit), sans-serif;
-  font-size: 1.15rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
+  font-family: var(--ocz-serif);
+  font-size: 1.6rem;
+}
+
+.brandWord {
+  color: var(--ale-ink);
+  font-family: var(--ocz-serif);
+  font-size: 0.95rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
-.aleMark[data-placeholder] {
-  border: 1px dashed var(--ale-ink);
-  border-radius: var(--radius-sm);
-  padding: 0.2rem 0.55rem;
+.coBrandText {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0;
+  color: var(--color-primary-strong);
 }
 
-.aleDot {
-  width: 0.6rem;
-  height: 0.6rem;
-  border-radius: 50%;
-  background: var(--ale-accent);
+.coBrandText strong {
+  font-size: var(--font-size-h4);
+  letter-spacing: -0.01em;
 }
 
-/* Hero --------------------------------------------------------------------- */
-.hero {
+.coBrandText span:not(.pending) {
+  color: var(--ale-ink);
+  font-family: var(--ocz-serif);
+  font-style: italic;
+}
+
+.coBrandText .pending {
+  justify-self: start;
+  margin: var(--space-2xs) 0 0;
+}
+
+/* Hero: neutral licensed image under a night-blue veil -------------------- */
+.hero,
+.photoHero {
   position: relative;
-  padding: clamp(var(--space-2xl), 7vw, var(--space-4xl)) 0;
-  background:
-    radial-gradient(circle at 85% 20%, rgb(183 213 42 / 14%), transparent 40%),
-    var(--color-primary);
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(var(--space-2xl), 8vw, 7rem) 0 var(--space-lg);
+  background: var(--color-primary);
   color: var(--color-text-on-dark);
+}
+
+.heroImage {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.heroImage img {
+  object-fit: cover;
+  object-position: center 60%;
+}
+
+.heroImage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(7 28 45 / 94%) 0%, rgb(7 28 45 / 82%) 45%, rgb(7 28 45 / 30%) 100%);
 }
 
 .heroGrid {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: clamp(var(--space-xl), 6vw, var(--space-4xl));
-  align-items: center;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  gap: var(--space-2xl);
+  align-items: end;
 }
 
 .heroCopy {
   display: grid;
   gap: var(--space-lg);
   justify-items: start;
+}
+
+.heroCredit {
+  margin-top: var(--space-2xl);
+  text-align: right;
 }
 
 .eyebrow,
@@ -155,6 +198,10 @@
 .courseHero h1 span {
   display: block;
   color: var(--color-accent);
+  font-family: var(--ocz-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
 }
 
 .lead {
@@ -193,35 +240,8 @@
   font-size: var(--font-size-body-sm);
 }
 
-.heroVisual {
-  position: relative;
-  margin: 0;
-  justify-self: center;
-  width: min(100%, 27.5rem);
-}
-
-.heroPhoto {
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 4 / 5;
-  border-radius: 1.75rem 1.75rem 1.75rem 0.4rem;
-  box-shadow: 14px 14px 0 var(--color-accent);
-}
-
-.heroPhoto img {
-  object-fit: cover;
-}
-
-.heroVisual figcaption {
-  margin-top: var(--space-lg);
-  color: var(--color-text-on-dark-muted);
-  font-size: var(--font-size-label);
-}
-
 .mapCard {
-  position: absolute;
-  bottom: 3.25rem;
-  left: -2.5rem;
+  justify-self: end;
   display: grid;
   gap: 0.45rem;
   width: 13.5rem;
@@ -346,6 +366,7 @@
 
 .highlight span {
   display: block;
+  font-family: var(--ocz-serif);
   font-weight: var(--font-weight-regular);
   font-style: italic;
 }
@@ -366,15 +387,13 @@
   background: var(--color-background);
 }
 
-.steps h3,
-.host h3 {
+.steps h3 {
   margin: var(--space-sm) 0 var(--space-xs);
   color: var(--color-primary-strong);
   font-size: var(--font-size-h4);
 }
 
-.steps p,
-.host p {
+.steps p {
   margin: 0;
   line-height: var(--line-height-body);
 }
@@ -428,53 +447,86 @@
   background: var(--color-accent-strong);
 }
 
-/* Hosts -------------------------------------------------------------------- */
+/* Hosts: identical cards, identical photo frames ---------------------------- */
 .hosts {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-  gap: var(--space-lg);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xl);
 }
 
 .host {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: var(--space-lg);
-  align-items: start;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
   border: 1px solid var(--color-border);
-  border-top: 4px solid var(--color-accent);
   border-radius: var(--radius-lg);
-  padding: var(--space-xl) var(--space-lg);
   background: var(--color-surface);
 }
 
-.hostAle {
-  border-top-color: var(--ale-accent);
-  background: var(--ale-paper);
+.host:nth-child(odd) {
+  border-top: 4px solid var(--ale-ink);
+}
+
+.host:nth-child(even) {
+  border-top: 4px solid var(--color-accent);
 }
 
 .hostPhoto {
   position: relative;
-  overflow: hidden;
-  width: 5.5rem;
-  height: 5.5rem;
-  border-radius: 50%;
+  aspect-ratio: 1 / 1;
+  background: var(--ale-paper);
 }
 
 .hostPhoto img {
   object-fit: cover;
+  object-position: center 18%;
 }
 
-.hostMark {
+.hostPhotoEmpty {
+  position: absolute;
+  inset: var(--space-md);
   display: grid;
-  place-items: center;
-  width: 5.5rem;
-  height: 5.5rem;
-  border-radius: 50%;
-  background: var(--ale-ink);
-  color: var(--ale-accent);
-  font-family: Montserrat, sans-serif;
-  font-size: 1.5rem;
-  font-weight: 800;
+  gap: var(--space-sm);
+  place-content: center;
+  border: 2px dashed rgb(60 60 60 / 40%);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  color: var(--ale-ink);
+  text-align: center;
+}
+
+.hostPhotoEmpty span {
+  font-family: var(--ocz-serif);
+  font-size: var(--font-size-h4);
+  font-style: italic;
+}
+
+.hostPhotoEmpty small {
+  font-size: var(--font-size-label);
+  line-height: 1.45;
+}
+
+.hostBody {
+  padding: var(--space-lg) var(--space-lg) var(--space-xl);
+}
+
+.hostBrand {
+  margin: 0 !important;
+  color: var(--ale-ink);
+  font-family: var(--ocz-serif);
+  font-size: var(--font-size-body-sm);
+  font-style: italic;
+}
+
+.host h3 {
+  margin: var(--space-2xs) 0 var(--space-2xs);
+  color: var(--color-primary-strong);
+  font-size: var(--font-size-h3);
+}
+
+.host p {
+  margin: 0;
+  line-height: var(--line-height-body);
 }
 
 .role {
@@ -484,6 +536,50 @@
   font-weight: var(--font-weight-semibold);
   letter-spacing: 0.04em;
   text-transform: uppercase;
+}
+
+/* Why: shared voice section ------------------------------------------------- */
+.why {
+  background: var(--ale-paper);
+}
+
+.whyGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: var(--space-2xl);
+  align-items: start;
+}
+
+.whyCopy p {
+  margin: 0 0 var(--space-md);
+  color: var(--ale-ink);
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-intro);
+}
+
+.whyCopy p:last-child {
+  border-left: 4px solid var(--color-accent);
+  padding-left: var(--space-md);
+  color: var(--color-primary-strong);
+  font-weight: var(--font-weight-semibold);
+}
+
+.photoCredit {
+  margin: 0;
+  color: rgb(255 253 248 / 70%);
+  font-size: 0.75rem;
+}
+
+.photoCredit a {
+  color: inherit;
+}
+
+.signature {
+  margin: 0;
+  color: var(--color-accent);
+  font-family: var(--ocz-serif);
+  font-size: var(--font-size-h4);
+  font-style: italic;
 }
 
 /* Signup ------------------------------------------------------------------- */
@@ -933,18 +1029,24 @@
 
 /* Responsive --------------------------------------------------------------- */
 @media (max-width: 900px) {
-  .heroGrid {
+  .heroGrid,
+  .whyGrid {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .heroVisual {
-    width: min(100%, 22rem);
-    margin-top: var(--space-lg);
+  .heroImage::after {
+    background: linear-gradient(180deg, rgb(7 28 45 / 80%) 0%, rgb(7 28 45 / 92%) 100%);
   }
 
   .mapCard {
-    left: -0.75rem;
-    width: 11.5rem;
+    justify-self: start;
+    width: 12rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .hosts {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -954,19 +1056,13 @@
     text-align: center;
   }
 
-  .heroPhoto {
-    box-shadow: 8px 8px 0 var(--color-accent);
+  .brandTile {
+    width: 4.5rem;
+    height: 4.5rem;
   }
 
   .mapCard {
-    bottom: 2.75rem;
-    left: 0.5rem;
-    width: 10rem;
-    padding: var(--space-sm);
-  }
-
-  .host {
-    grid-template-columns: minmax(0, 1fr);
+    display: none;
   }
 }
 
@@ -979,4 +1075,13 @@
   .heroCta:hover {
     transform: none;
   }
+}
+
+.previewBar details {
+  margin-top: var(--space-2xs);
+}
+
+.previewBar summary {
+  cursor: pointer;
+  font-weight: var(--font-weight-semibold);
 }
