@@ -8,8 +8,8 @@ import { createPageMetadata } from "@/lib/seo/metadata";
 import styles from "../legal-page.module.css";
 
 const privacyContactEmail = "info@morenofunari.it";
-const privacyLastUpdatedIso = "2026-12-28";
-const privacyLastUpdatedLabel = "28 dicembre 2026";
+const privacyLastUpdatedIso = "2026-12-30";
+const privacyLastUpdatedLabel = "30 dicembre 2026";
 
 export const metadata: Metadata = createPageMetadata({
   title: "Privacy Policy",
@@ -297,11 +297,48 @@ export default function PrivacyPolicyPage() {
               letta e approvata da Moreno. I messaggi non sono usati da me per
               addestrare modelli.</p>
             <p>Contatti: se indichi l’email, nome ed email sono conservati nella
-              rubrica dei contatti del riquadro, con gli articoli e i temi dei
-              tuoi messaggi, per riconoscere chi ha già scritto e rispondere in
-              modo coerente. Non è chiesto alcun consenso marketing: l’email non è
-              usata per newsletter o promozioni. Il contatto è cancellato 60 giorni
-              dopo l’ultimo messaggio.</p>
+              rubrica dei contatti del riquadro, insieme agli articoli e ai temi
+              dei tuoi messaggi, per riconoscere chi ha già scritto e risponderti
+              in modo coerente. Il contatto è cancellato 60 giorni dopo l’ultimo
+              messaggio. Se hai dato un consenso facoltativo ancora valido,
+              restano solo nome ed email fino alla sua scadenza o revoca.
+              Commenti, messaggi, articoli e temi sono cancellati comunque nei
+              tempi ordinari.</p>
+            <p>Consensi facoltativi: quando scrivi l’email, dopo il commento
+              compare la sezione «Restiamo in contatto? (facoltativo)», con due
+              caselle separate e non preselezionate. Puoi commentare senza
+              selezionarne nessuna.</p>
+            <ul>
+              <li>«Desidero essere ricontattato o ricontattata via email per
+                approfondire i temi del mio messaggio»: Moreno può scriverti per
+                approfondire quanto hai scritto. Il consenso dura 12 mesi.</li>
+              <li>«Desidero ricevere via email aggiornamenti, iniziative e proposte
+                relative ai servizi di Moreno Funari | Mental Coach»: ricevi
+                comunicazioni su servizi, eventi e proposte. Il consenso dura 24
+                mesi.</li>
+            </ul>
+            <p>Per ogni scelta registriamo la data, il testo con la sua versione e
+              la pagina da cui l’hai data: è la prova della tua scelta,
+              conservata per tutta la durata del consenso e per i 12 mesi
+              successivi alla sua conclusione, poi cancellata. Per inviarti le
+              email, a Brevo arriva solo il tuo indirizzo, iscritto a un elenco
+              separato per ogni sito e finalità. Nome, testo dei commenti e
+              argomenti non vi entrano mai.</p>
+            <p>Base giuridica: il tuo consenso (art. 6, par. 1, lett. a GDPR; art.
+              130 del Codice privacy per gli aggiornamenti). Puoi revocare una
+              sola scelta o entrambe in ogni momento, senza effetti su quanto
+              fatto prima: dal link presente in ogni email, dalla conversazione
+              privata del riquadro o scrivendo a info@morenofunari.it. La
+              disiscrizione dal link di un’email chiude anche il consenso
+              registrato. Se ti disiscrivi da tutte le comunicazioni, la scelta
+              vale per tutti i marchi gestiti con lo stesso strumento (Moreno
+              Funari | Mental Coach e MorenoSolution) e una nuova casella non la
+              annulla. Se il tuo indirizzo risulta non recapitabile, smettiamo di
+              scriverti e lo registriamo come tale, non come una tua revoca. Alla
+              scadenza o alla revoca esci solo dall’elenco della finalità
+              interessata.</p>
+            <p>Queste caselle non sono l’iscrizione alla newsletter o alla guida
+              PASSO, che restano consensi distinti descritti nella sezione 6.</p>
             <p>Conservazione: 60 giorni dall’ultima modifica, poi la cancellazione;
               puoi chiederla prima scrivendo a info@morenofunari.it. Il link
               ricevuto via email per leggere una risposta privata vale 30 minuti e
@@ -433,7 +470,19 @@ export default function PrivacyPolicyPage() {
                   automaticamente per newsletter. Per i moduli /percorsi e
                   Giovani atleti, Brevo inoltra a Moreno la notifica della richiesta tramite
                   email transazionale, senza iscrizione automatica a liste
-                  newsletter o Pilot.
+                  newsletter o Pilot. Gestisce anche gli elenchi dei commentatori
+                  che hanno scelto ricontatto o aggiornamenti (sezione 7).
+                </p>
+                <p>
+                  Brevo SAS, 9-17 rue Salneuve, 75017 Parigi, Francia,
+                  responsabile del trattamento (art. 28 GDPR). Hosting principale
+                  nell’Unione europea (Francia e Belgio); i fornitori di Brevo per
+                  la rete e la protezione (Cloudflare) e per l’assistenza
+                  (Zendesk) usano anche server negli Stati Uniti, e società del
+                  gruppo Brevo negli Stati Uniti e in India possono accedere ai
+                  dati per assistenza e manutenzione. Garanzie (artt. 45-46 GDPR):
+                  Data Privacy Framework UE-USA, clausole contrattuali tipo con
+                  misure supplementari, norme vincolanti d’impresa.
                 </p>
               </li>
               <li className={styles.card}>
@@ -553,7 +602,9 @@ export default function PrivacyPolicyPage() {
               Puoi chiedere accesso, rettifica, cancellazione, limitazione,
               opposizione quando applicabile, portabilità quando applicabile e
               revoca del consenso. La revoca del consenso non pregiudica la
-              liceità del trattamento svolto prima della revoca.
+              liceità del trattamento svolto prima della revoca. Puoi revocare
+              ogni consenso in ogni momento e opporti ai trattamenti basati sul
+              legittimo interesse.
             </p>
             <p>
               Per esercitare i diritti puoi scrivere a{" "}
