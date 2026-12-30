@@ -4,14 +4,13 @@ import { FormEvent, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
-import { analyticsConfig } from "@/config/analytics";
 import { oczConfig } from "@/config/ocz";
-import { readAnalyticsConsent } from "@/lib/analytics/consent";
+import { trackOcz } from "@/lib/ocz/track";
 
 import styles from "./page.module.css";
 
 type Mode = "simulated" | "live" | "closed";
-type SessionOption = { id: string; label: string };
+type SessionOption = { id: string; label: string; detail: string };
 type SignupResponse = {
   success?: boolean;
   simulated?: boolean;
@@ -94,16 +93,12 @@ export function OczSignupForm({ mode, sessions }: { mode: Mode; sessions: Sessio
       }
 
       // Real signups only: never simulated runs or authorized test addresses.
-      if (!result.simulated && !result.test && analyticsConfig.isConfigured && readAnalyticsConsent()?.status === "granted") {
-        try {
-          window.gtag?.("event", oczConfig.analytics.signupEvent, {
-            ocz_session: result.session,
-            course_consent: fields.course === "1",
-            date_changed: result.dateChanged === true,
-          });
-        } catch {
-          // Signup success does not depend on Analytics.
-        }
+      if (!result.simulated && !result.test) {
+        trackOcz("signup", {
+          ocz_session: result.session ?? fields.session,
+          course_consent: fields.course === "1",
+          date_changed: result.dateChanged === true,
+        });
       }
       const next = new URLSearchParams({ data: result.session ?? fields.session });
       if (result.simulated) next.set("simulata", "1");
@@ -126,11 +121,21 @@ export function OczSignupForm({ mode, sessions }: { mode: Mode; sessions: Sessio
         </p>
       ) : null}
       <fieldset className={styles.sessionChoice} disabled={busy}>
-        <legend>Data</legend>
+        <legend>Scegli la serata</legend>
         {sessions.map((session, index) => (
           <label className={styles.sessionOption} key={session.id}>
-            <input defaultChecked={sessions.length === 1 && index === 0} name="session" required type="radio" value={session.id} />
-            <span>{session.label}</span>
+            <input
+              defaultChecked={sessions.length === 1 && index === 0}
+              name="session"
+              onChange={() => trackOcz("dateSelect", { ocz_session: session.id })}
+              required
+              type="radio"
+              value={session.id}
+            />
+            <span>
+              <strong>{session.label}</strong>
+              <small>{session.detail}</small>
+            </span>
           </label>
         ))}
       </fieldset>
@@ -160,7 +165,7 @@ export function OczSignupForm({ mode, sessions }: { mode: Mode; sessions: Sessio
         <input autoComplete="off" id="ocz-website" name="website" tabIndex={-1} type="text" />
       </div>
       <button className={styles.submitButton} disabled={busy} type="submit">
-        {busy ? "Invio in corso…" : "Iscriviti gratis"}
+        {busy ? "Invio in corso…" : "Prenota il tuo posto gratis"}
       </button>
       <div aria-live="polite">
         {state === "error" ? (
@@ -170,7 +175,7 @@ export function OczSignupForm({ mode, sessions }: { mode: Mode; sessions: Sessio
           </p>
         ) : null}
         {state === "closed" ? (
-          <p className={styles.formError}>Le iscrizioni per questa data sono chiuse. Scegli l’altra data, se disponibile.</p>
+          <p className={styles.formError}>Le iscrizioni per questa serata sono chiuse. Scegli l’altra, se è ancora aperta.</p>
         ) : null}
       </div>
     </form>

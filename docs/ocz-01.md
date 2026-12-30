@@ -8,7 +8,14 @@ Stato: **anteprima di lavoro sul branch `feature/ocz-01`, non pubblicata.** Ness
 |---|---|
 | Configurazione centrale (titolo, date, orari, link YouTube, relatori, testi privacy, interruttore `published`) | `src/config/ocz.ts` |
 | Landing | `src/app/oltre-la-comfort-zone/page.tsx` e il modulo `ocz-signup-form.tsx` |
-| Conferma | `src/app/oltre-la-comfort-zone/grazie/page.tsx` (noindex) |
+| Testata co-brandizzata «Moreno Funari × AleSeven» | `src/app/oltre-la-comfort-zone/co-brand.tsx` (logo AleSeven: segnaposto finché non è autorizzato e ricevuto) |
+| Conferma, con calendario (.ics e Google) e invito WhatsApp | `src/app/oltre-la-comfort-zone/grazie/` (noindex) |
+| File calendario | `src/app/oltre-la-comfort-zone/calendario/[session]/route.ts` |
+| Corso e lista d'attesa «Avvisami» | `src/app/oltre-la-comfort-zone/corso/` e `src/app/api/ocz-course-interest` |
+| Modelli email in bozza (revisione interna, mai in produzione) | `/oltre-la-comfort-zone/email` |
+| Immagini di condivisione e dati strutturati Event/Course | `src/lib/ocz/og-image.tsx`, `src/lib/ocz/structured-data.ts` |
+| Eventi GA4 | `src/lib/ocz/track.ts` |
+| Link dalla home e dal blog (visibili solo dove la pagina esiste) | `src/components/ocz/ocz-teaser.tsx` |
 | Annullamento da link firmato | `src/app/oltre-la-comfort-zone/annulla/` (noindex) |
 | Informativa dedicata, **bozza** | `src/app/oltre-la-comfort-zone/privacy/page.tsx` |
 | Logica senza rete: modalità, piano promemoria, token, email | `src/lib/ocz/core.ts` |
@@ -44,6 +51,19 @@ I valori segnati `confirmed: false` compaiono nelle anteprime come «da conferma
 - Su richiesta esplicita revoca il consenso corso.
 - Altre liste, consensi e disiscrizioni Brevo non vengono toccati.
 
+**Eventi GA4.** Partono solo con Analytics configurato e consenso cookie concesso, e mai nelle Preview:
+- `ocz_signup`: iscrizione reale, non di prova;
+- `ocz_date_select`;
+- `ocz_add_to_calendar`, con `method` ics o google;
+- `ocz_whatsapp_share`;
+- `ocz_course_interest`.
+
+I parametri non contengono dati personali.
+
+**Email.** Ci sono quattro modelli:
+- conferma, promemoria del giorno prima e promemoria dell'ora prima, inviati dal sito come email di servizio;
+- email dopo la diretta (registrazione e invito al corso): **solo bozza**, nessun invio dal sito. È riservata a chi ha `OCZ_CORSO_CONSENSO`, ed è da caricare in Brevo dopo l'approvazione dei testi e della privacy.
+
 **Consenso corso.** È facoltativo, separato e non preselezionato. Viene registrato con evidenza (`OCZ_CORSO_EVIDENZA`) e lista dedicata. Una casella non spuntata non revoca mai un consenso precedente, e un contatto in blocklist non riceve mai il consenso.
 
 ## Variabili d'ambiente (solo Production, alla pubblicazione)
@@ -62,7 +82,7 @@ Si riusano anche `BREVO_API_KEY` e `BREVO_SENDER_EMAIL`, già presenti.
 
 ## Predisposizione Brevo (da fare alla pubblicazione)
 
-1. Creare due liste nella cartella «Moreno Funari | Mental Coach»: «OCZ — Iscritti anteprime» e «OCZ — Interesse corso».
+1. Creare due liste nella cartella «Moreno Funari | Mental Coach»: «OCZ — Iscritti anteprime» e «OCZ — Interessati corso». La seconda raccoglie sia la casella facoltativa dell'iscrizione sia la lista d'attesa del corso.
 2. Creare questi attributi contatto:
    - `OCZ_DATA`, testo;
    - `OCZ_STATO`, testo;
@@ -78,7 +98,18 @@ Si riusano anche `BREVO_API_KEY` e `BREVO_SENDER_EMAIL`, già presenti.
 
 ## Link UTM
 
-`oczTrackedUrl(source)` genera i link con `utm_campaign=ocz_anteprime_2027` per `instagram`, `threads`, `linkedin_alessio`, `newsletter` e `gbp`.
+`oczTrackedUrl(source)` genera i link con `utm_campaign=ocz_anteprime_2027`:
+
+| Sorgente | `utm_medium` |
+|---|---|
+| `instagram` | social |
+| `threads` | social |
+| `linkedin_alessio` | social |
+| `newsletter` | email |
+| `gbp` | organic |
+| `whatsapp` | messaging |
+
+L'invito WhatsApp della pagina di ringraziamento usa `utm_content=invito_amico`. I link interni dalla home e dal blog non hanno UTM.
 
 ## Pubblicazione
 

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { PilotHomeSpotSection } from "@/components/pilot/pilot-home-spot-section";
+import { OczTeaser } from "@/components/ocz/ocz-teaser";
 import { JsonLd } from "@/components/seo/json-ld";
 import { AboutPreviewSection } from "@/components/sections/home/about-preview-section";
 import { ApproachSection } from "@/components/sections/home/approach-section";
@@ -34,6 +35,7 @@ export default function Home() {
     <main className={styles.page} id="main-content">
       <JsonLd data={createHomeJsonLd()} />
       <HomeHero />
+      <OczTeaser placement="home" />
       <PassoGuideSection />
       <RecognitionSection />
       <StartPathsSection />

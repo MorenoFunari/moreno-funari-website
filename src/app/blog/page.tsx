@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { OczTeaser } from "@/components/ocz/ocz-teaser";
 import { BlogCategoriesSection } from "@/components/sections/blog/blog-categories-section";
 import { BlogEmptyState } from "@/components/sections/blog/blog-empty-state";
 import { BlogHero } from "@/components/sections/blog/blog-hero";
@@ -28,6 +29,7 @@ export default async function BlogPage() {
   return (
     <main id="main-content">
       <BlogHero hasPosts={posts.length > 0} />
+      <OczTeaser placement="blog" />
       {featuredPost ? (
         <>
           <FeaturedPostSection label={featuredLabel} post={featuredPost} />

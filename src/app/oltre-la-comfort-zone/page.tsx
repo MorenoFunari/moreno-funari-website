@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { JsonLd } from "@/components/seo/json-ld";
 import { Container } from "@/components/ui/container";
 import {
-  oczConfig, oczPath, oczPublicationBlockers, sessionDateLabel, sessionOpen, sessionTimeLabel, type OczHost, type OczSession,
+  oczConfig, oczPath, oczPublicationBlockers, oczVisible, sessionDateLabel, sessionDaysLabel, sessionOpen, sessionTimeLabel,
+  type OczSession,
 } from "@/config/ocz";
-import { toAbsoluteUrl } from "@/config/seo";
 import { signupMode } from "@/lib/ocz/core";
-import { createPageMetadata } from "@/lib/seo/metadata";
+import { oczEventsJsonLd } from "@/lib/ocz/structured-data";
+import { oczPageMetadata } from "@/lib/ocz/metadata";
 
+import { CoBrandBar, Pending } from "./co-brand";
 import { OczSignupForm } from "./ocz-signup-form";
 import styles from "./page.module.css";
 
@@ -19,147 +22,147 @@ export const revalidate = 300;
 
 const isProduction = process.env.VERCEL_ENV === "production";
 const sessions = oczConfig.sessions as readonly OczSession[];
-const hosts = oczConfig.hosts as readonly OczHost[];
 
-export const metadata: Metadata = createPageMetadata({
-  title: `${oczConfig.previewTitle} · ${oczConfig.projectName}: anteprime gratuite su YouTube`,
+export const metadata: Metadata = oczPageMetadata({
+  imageAlt: "Scomodo il giusto · anteprima gratuita in diretta su YouTube · Moreno Funari × AleSeven",
+  title: `${oczConfig.previewTitle}: anteprima gratuita in diretta su YouTube · Moreno Funari × AleSeven`,
   description:
-    "Due anteprime gratuite in diretta su YouTube con Moreno Funari e Alessio Micheli per guardare con più chiarezza la tua situazione prima di decidere se e come cambiare.",
+    "Sai che qualcosa deve cambiare ma non sai da dove partire? In 40 minuti, gratis su YouTube, fai il punto su cinque aree della tua vita e scegli la prima da muovere.",
   path: oczPath,
   absoluteTitle: true,
   noIndex: !oczConfig.published,
 });
 
-const audience = [
-  "devi rimetterti in gioco nel lavoro e non sai bene da dove partire",
-  "stai affrontando un cambiamento lavorativo, scelto oppure no",
-  "hai chiuso un’attività e vuoi capire come ripartire",
-  "il digitale sta cambiando il tuo lavoro e ti chiedi dove collocarti",
-  "hai superato i 50 anni e senti che le regole sono cambiate",
+const recognition = [
+  "Il lavoro non è più quello di prima. E tu nemmeno.",
+  "Hai chiuso un capitolo e il prossimo è ancora bianco.",
+  "Rimandi una scelta da mesi, aspettando di avere le idee chiare.",
 ];
 
-const steps = [
-  {
-    title: "Un dialogo, non una lezione",
-    copy: "Moreno e Alessio partono da situazioni concrete e le guardano da due punti di vista diversi.",
-  },
-  {
-    title: "Un esercizio da fare con calma",
-    copy: `Durante la diretta fai ${oczConfig.exercise.description}. Lo compili tu, in privato: nessuno vede le tue risposte e non le raccogliamo.`,
-  },
-  {
-    title: "Uno sguardo d’insieme",
-    copy: "Alla fine osservi dove sei più soddisfatto, dove meno e da quale area può avere senso partire.",
-  },
+const takeaways = [
+  { title: "Fotografi dove sei oggi", copy: "Cinque aree, un voto di soddisfazione ciascuna, cinque minuti, solo per te." },
+  { title: "Vedi dove pende la bilancia", copy: "Le aree che ti sostengono e quelle che ti pesano, una accanto all’altra." },
+  { title: "Scegli da dove partire", copy: "Un’area, un passo, non dieci." },
 ];
 
-const faqs = [
-  { q: "Quanto costa?", a: "Niente. Le anteprime sono gratuite." },
-  { q: "Dove si svolge?", a: "In diretta su YouTube. Il link arriva via email, con la conferma o con i promemoria." },
-  { q: "Le due date sono diverse?", a: "No, il contenuto è lo stesso: scegli la data più comoda." },
-  { q: "Devo preparare qualcosa?", a: "Bastano carta e penna, o il telefono per annotare." },
-  { q: "Le mie risposte all’esercizio vengono raccolte?", a: "No. L’esercizio è personale e resta a te. Non è un test psicologico e non riceve valutazioni." },
+const faqs: { q: string; a: string; link?: { href: string; label: string } }[] = [
+  { q: "Quanto costa?", a: "Niente. L’anteprima è gratuita." },
+  { q: "Dove si svolge?", a: "In diretta su YouTube. Il link arriva via email con la conferma e con i promemoria." },
+  { q: "Le due serate sono diverse?", a: "No, il contenuto è lo stesso: scegli quella più comoda." },
+  { q: "Cosa devo preparare?", a: "Un foglio, una penna e 40 minuti in cui nessuno ti interrompe." },
+  { q: "Le mie risposte all’esercizio vengono raccolte?", a: "No. L’autovalutazione la fai sul tuo foglio e resta a te. Non è un test e nessuno la valuta." },
   {
     q: "Ci sarà la registrazione?",
-    a: oczConfig.recordingAvailable === null ? "Da confermare." : oczConfig.recordingAvailable ? "Sì." : "No, l’anteprima è solo in diretta.",
+    a: oczConfig.recordingAvailable === null ? "Da confermare." : oczConfig.recordingAvailable ? "Sì, la ricevi via email dopo la diretta." : "No, l’anteprima è solo in diretta.",
   },
-  { q: "Posso cambiare data?", a: "Sì. Iscriviti di nuovo con la stessa email e scegli l’altra data: la nuova scelta sostituisce la precedente." },
-  { q: "Come annullo l’iscrizione?", a: "Dal link presente nell’email di conferma." },
-  { q: "Riceverò email commerciali?", a: "Solo se scegli la casella facoltativa sul corso. Altrimenti ricevi soltanto conferma e promemoria." },
+  { q: "Posso cambiare data?", a: "Sì. Iscriviti di nuovo con la stessa email e scegli l’altra serata: la nuova scelta sostituisce la precedente." },
+  { q: "Come annullo l’iscrizione?", a: "Dal link nell’email di conferma." },
+  {
+    q: "C’è un seguito dopo l’anteprima?",
+    a: `Per chi vuole andare più a fondo stiamo preparando un corso di ${oczConfig.course.durationMinutes} minuti. Partecipare all’anteprima non ti impegna a nulla, e ricevi informazioni sul corso solo se lo chiedi.`,
+    link: { href: oczConfig.course.path, label: "Scopri il corso" },
+  },
+  { q: "Riceverò email commerciali?", a: "Solo se spunti la casella facoltativa sul corso. Altrimenti ricevi soltanto conferma e promemoria." },
 ];
 
-function eventJsonLd() {
-  return {
-    "@context": "https://schema.org",
-    "@graph": sessions.map((session) => ({
-      "@type": "Event",
-      name: `${oczConfig.previewTitle} · ${oczConfig.projectName}`,
-      startDate: session.startsAt,
-      eventAttendanceMode: "https://schema.org/OnlineEventAttendanceMode",
-      eventStatus: "https://schema.org/EventScheduled",
-      isAccessibleForFree: true,
-      location: { "@type": "VirtualLocation", url: session.youtubeUrl ?? toAbsoluteUrl(oczPath) },
-      organizer: hosts.map((host) => ({ "@type": "Person", name: host.name })),
-      url: toAbsoluteUrl(oczPath),
-    })),
-  };
-}
-
-function Pending({ show, children = "da confermare" }: { show: boolean; children?: string }) {
-  return show ? <span className={styles.pending}>{children}</span> : null;
-}
+/** Decorative «map»: five satisfaction bars, no real data. */
+const mapBars = [72, 38, 84, 55, 46];
 
 export default function OczPage() {
-  if (isProduction && !oczConfig.published) notFound();
+  if (!oczVisible()) notFound();
   const showPending = !isProduction;
   const blockers = showPending ? oczPublicationBlockers() : [];
   const openSessions = sessions.filter((session) => sessionOpen(session));
   const mode = signupMode();
+  const [moreno, alessio] = oczConfig.hosts;
 
   return (
     <main className={styles.page} id="main-content">
-      {oczConfig.published && sessions.every((s) => s.dateConfirmed) ? <JsonLd data={eventJsonLd()} /> : null}
+      <JsonLd data={oczEventsJsonLd()} />
       {showPending ? (
         <div className={styles.previewBar} role="note">
           <Container>
-            <strong>Anteprima di lavoro, non pubblicata.</strong> I contenuti segnati «da confermare» sono provvisori.
+            <strong>Anteprima di lavoro, non pubblicata.</strong> Le parti segnate «da confermare» sono provvisorie.
             {mode === "simulated" ? " Il modulo è simulato: nessun dato viene salvato o inviato." : null}
-            {blockers.length ? <> Mancano: {blockers.join(" · ")}.</> : null}
+            {blockers.length ? <> In attesa: {blockers.join(" · ")}.</> : null}
           </Container>
         </div>
       ) : null}
 
+      <CoBrandBar showPending={showPending} />
+
       <section className={styles.hero} aria-labelledby="ocz-title">
-        <Container className={styles.heroInner}>
-          <span className={styles.accentBar} aria-hidden="true" />
-          <p className={styles.eyebrow}>{oczConfig.projectName} · Moreno Funari × Alessio Micheli</p>
-          <h1 id="ocz-title">
-            {oczConfig.previewTitle} <Pending show={showPending && !oczConfig.previewTitleConfirmed}>titolo provvisorio</Pending>
-          </h1>
-          <p className={styles.lead}>
-            Due anteprime gratuite in diretta su YouTube per guardare con più chiarezza dove sei oggi, prima di decidere se e come cambiare.
-          </p>
-          <ul className={styles.facts} aria-label="In breve">
-            <li>Diretta su YouTube</li>
-            <li>Circa {sessions[0].durationMinutes} minuti</li>
-            <li>Gratuita</li>
-            <li>Due date a scelta</li>
-          </ul>
-          <a className={styles.heroCta} href="#iscrizione">Scegli la data e iscriviti</a>
+        <Container className={styles.heroGrid}>
+          <div className={styles.heroCopy}>
+            <p className={styles.eyebrow}>Anteprima gratuita · In diretta su YouTube</p>
+            <h1 id="ocz-title">
+              Scomodo <span>il giusto</span>
+            </h1>
+            <p className={styles.lead}>
+              Sai che qualcosa deve cambiare. Non sai da dove partire. In 40 minuti fai il punto su cinque aree della tua vita e scegli la prima da muovere.
+            </p>
+            <a className={styles.heroCta} href="#iscrizione">Prenota il tuo posto gratis</a>
+            <p className={styles.heroMeta}>Due serate, scegli tu · 40 minuti · Porta un foglio e una penna</p>
+          </div>
+          <figure className={styles.heroVisual}>
+            <div className={styles.heroPhoto}>
+              <Image
+                alt="Moreno Funari, mental coach"
+                fill
+                priority
+                sizes="(max-width: 900px) 90vw, 440px"
+                src="/images/moreno/moreno-hero-outdoor.webp"
+              />
+            </div>
+            <div className={styles.mapCard} aria-hidden="true">
+              <span className={styles.mapTitle}>La tua mappa</span>
+              {mapBars.map((value, index) => (
+                <span className={styles.mapRow} key={index}>
+                  <span className={styles.mapLabel}>{index + 1}</span>
+                  <span className={styles.mapTrack}><span style={{ width: `${value}%` }} /></span>
+                </span>
+              ))}
+            </div>
+            <figcaption>Moreno Funari · mental coach</figcaption>
+          </figure>
         </Container>
       </section>
 
-      <section className={styles.section} aria-labelledby="ocz-audience">
-        <Container className={styles.narrow}>
-          <p className={styles.kicker}>Per chi è</p>
-          <h2 id="ocz-audience">Se senti che è il momento di ripartire, ma non sai ancora come</h2>
-          <ul className={styles.checkList}>
-            {audience.map((item) => <li key={item}>{item}</li>)}
-          </ul>
-          <p className={styles.note}>Non serve avere già un piano. Serve solo un po’ di tempo per guardare la tua situazione con calma.</p>
-        </Container>
-      </section>
-
-      <section className={`${styles.section} ${styles.sectionAlt}`} aria-labelledby="ocz-what">
+      <section className={styles.section} aria-labelledby="ocz-recognition">
         <Container>
-          <p className={styles.kicker}>Cosa succede durante l’anteprima</p>
-          <h2 id="ocz-what">Quaranta minuti per fermarti e guardare</h2>
+          <h2 id="ocz-recognition" className={styles.sectionTitle}>Ti riconosci?</h2>
+          <ul className={styles.recognition}>
+            {recognition.map((item) => <li key={item}>{item}</li>)}
+          </ul>
+        </Container>
+      </section>
+
+      <section className={styles.highlight} aria-label="In evidenza">
+        <Container>
+          <blockquote>
+            <p>La comfort zone non è sempre comoda. <span>A volte è solo familiare.</span></p>
+          </blockquote>
+        </Container>
+      </section>
+
+      <section className={`${styles.section} ${styles.sectionAlt}`} aria-labelledby="ocz-takeaway">
+        <Container>
+          <p className={styles.kicker}>Cosa porti a casa</p>
+          <h2 id="ocz-takeaway" className={styles.sectionTitle}>Una mappa, non un discorso motivazionale</h2>
           <ol className={styles.steps}>
-            {steps.map((step, index) => (
+            {takeaways.map((step, index) => (
               <li key={step.title}>
-                <span className={styles.stepNumber}>{String(index + 1).padStart(2, "0")}</span>
+                <span className={styles.stepNumber}>{index + 1}</span>
                 <h3>{step.title}</h3>
                 <p>{step.copy}</p>
               </li>
             ))}
           </ol>
-          {showPending && !oczConfig.exercise.areasConfirmed ? <p className={styles.note}><Pending show>le cinque aree dell’esercizio sono da confermare</Pending></p> : null}
-          <div className={styles.takeaway}>
-            <h3>Cosa porti a casa</h3>
-            <p>Una prima mappa della tua situazione: dove ti senti soddisfatto, dove meno e da dove può avere senso iniziare.</p>
-          </div>
+          {showPending && !oczConfig.exercise.areasConfirmed ? (
+            <p className={styles.note}><Pending show>nomi delle cinque aree da confermare</Pending></p>
+          ) : null}
           <p className={styles.limits}>
-            Non è una terapia né una valutazione psicologica e non promettiamo risultati. Ti lasciamo uno strumento per guardare meglio la tua situazione e decidere tu il prossimo passo.
+            È un’autovalutazione personale, non un test né una terapia, e non promettiamo risultati: ti lasciamo uno strumento per guardare meglio la tua situazione e decidere tu il prossimo passo.
           </p>
         </Container>
       </section>
@@ -167,18 +170,26 @@ export default function OczPage() {
       <section className={styles.section} aria-labelledby="ocz-hosts">
         <Container>
           <p className={styles.kicker}>Chi conduce</p>
-          <h2 id="ocz-hosts">Due punti di vista sullo stesso tema</h2>
+          <h2 id="ocz-hosts" className={styles.sectionTitle}>Due sguardi sulla stessa domanda: da dove riparto?</h2>
           <div className={styles.hosts}>
-            {hosts.map((host) => (
-              <article className={styles.host} key={host.name}>
-                <span className={styles.initials} aria-hidden="true">{host.name.split(" ").map((part) => part[0]).join("")}</span>
-                <div>
-                  <h3>{host.displayName}</h3>
-                  <p className={styles.role}>{host.role}</p>
-                  <p>{host.bio} <Pending show={showPending && !host.confirmed}>testo da confermare</Pending></p>
-                </div>
-              </article>
-            ))}
+            <article className={styles.host}>
+              <div className={styles.hostPhoto}>
+                <Image alt="Moreno Funari" fill sizes="96px" src="/images/moreno/moreno-about-outdoor.webp" />
+              </div>
+              <div>
+                <h3>{moreno.displayName}</h3>
+                <p className={styles.role}>{moreno.role}</p>
+                <p>{moreno.bio}</p>
+              </div>
+            </article>
+            <article className={`${styles.host} ${styles.hostAle}`}>
+              <div className={styles.hostMark} aria-hidden="true">A7</div>
+              <div>
+                <h3>{alessio.displayName}</h3>
+                <p className={styles.role}>{alessio.role}</p>
+                <p>{alessio.bio} <Pending show={showPending && !alessio.confirmed}>da confermare</Pending></p>
+              </div>
+            </article>
           </div>
         </Container>
       </section>
@@ -187,24 +198,24 @@ export default function OczPage() {
         <Container className={styles.signupGrid}>
           <div className={styles.signupCopy}>
             <p className={styles.kicker}>Iscrizione gratuita</p>
-            <h2 id="ocz-signup">Scegli la data</h2>
+            <p className={styles.closing}>
+              Non devi avere già un piano. Devi solo avere 40 minuti e un po’ di onestà con te stesso.
+            </p>
+            <h2 id="ocz-signup" className={styles.sectionTitle}>Ci vediamo {sessionDaysLabel()}?</h2>
             <ul className={styles.dates}>
               {sessions.map((session) => (
                 <li key={session.id}>
-                  <strong>{session.name}</strong>
-                  <span>{sessionDateLabel(session)}, {sessionTimeLabel(session)}</span>
-                  <Pending show={showPending && !session.dateConfirmed}>data provvisoria</Pending>
+                  <strong>{sessionDateLabel(session)}</strong>
+                  <span>{sessionTimeLabel(session)} · {session.durationMinutes} minuti</span>
+                  <Pending show={showPending && !session.dateConfirmed}>data da confermare</Pending>
                 </li>
               ))}
             </ul>
-            <p>Dopo l’iscrizione ricevi un’email di conferma, poi un promemoria il giorno prima e uno un’ora prima della diretta.</p>
-            <p className={styles.small}>
-              Dopo le anteprime presenteremo a chi lo desidera un corso di approfondimento di {oczConfig.course.durationMinutes} minuti. Partecipare all’anteprima non comporta alcun impegno.
-            </p>
+            <p className={styles.small}>Dopo l’iscrizione ricevi la conferma con il link alla diretta, poi un promemoria il giorno prima e uno un’ora prima.</p>
           </div>
           <OczSignupForm
             mode={mode}
-            sessions={openSessions.map((session) => ({ id: session.id, label: `${session.name} · ${sessionDateLabel(session)}, ${sessionTimeLabel(session)}` }))}
+            sessions={openSessions.map((session) => ({ id: session.id, label: sessionDateLabel(session), detail: sessionTimeLabel(session) }))}
           />
         </Container>
       </section>
@@ -212,12 +223,15 @@ export default function OczPage() {
       <section className={styles.section} aria-labelledby="ocz-faq">
         <Container className={styles.narrow}>
           <p className={styles.kicker}>Domande frequenti</p>
-          <h2 id="ocz-faq">Prima di iscriverti</h2>
+          <h2 id="ocz-faq" className={styles.sectionTitle}>Prima di iscriverti</h2>
           <div className={styles.faq}>
             {faqs.map((item) => (
               <details key={item.q}>
                 <summary>{item.q}</summary>
-                <p>{item.a}</p>
+                <p>
+                  {item.a}
+                  {item.link ? <> <Link href={item.link.href}>{item.link.label}</Link></> : null}
+                </p>
               </details>
             ))}
           </div>
@@ -228,10 +242,10 @@ export default function OczPage() {
         <Container className={styles.narrow}>
           <h2 id="ocz-privacy" className={styles.privacyTitle}>I tuoi dati</h2>
           <p>
-            Usiamo nome, email e data scelta solo per gestire l’iscrizione e inviarti conferma e promemoria. Le informazioni sul corso arrivano solo se le chiedi con la casella facoltativa, e puoi revocarle quando vuoi.
+            Usiamo nome, email e serata scelta solo per gestire l’iscrizione e mandarti conferma e promemoria. Le informazioni sul corso arrivano solo se le chiedi con la casella facoltativa, e puoi revocarle quando vuoi.
             {" "}Tutti i dettagli sono nell’<Link href={oczConfig.privacy.path}>informativa privacy di {oczConfig.projectName}</Link>.
           </p>
-          <Pending show={showPending && oczConfig.privacy.status !== "approvata"}>informativa in bozza, da validare</Pending>
+          <Pending show={showPending && oczConfig.privacy.status !== "approvata"}>informativa da verificare con il consulente</Pending>
         </Container>
       </section>
     </main>

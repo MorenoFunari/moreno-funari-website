@@ -138,28 +138,35 @@ const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (char) => ({ "&"
 
 export type EmailContent = { subject: string; html: string; text: string };
 
+const button = (href: string, label: string) =>
+  `<a href="${escapeHtml(href)}" style="display:inline-block;background:#071c2d;color:#fffdf8;text-decoration:none;font-weight:bold;padding:12px 20px;border-radius:8px">${escapeHtml(label)}</a>`;
+
 function layout(paragraphs: string[], footer: string[]) {
   const html = `<!doctype html><html lang="it"><body style="margin:0;background:#f5f1e8;font-family:Arial,Helvetica,sans-serif;color:#263538">`
-    + `<div style="max-width:560px;margin:0 auto;padding:32px 24px;background:#fffdf8">`
-    + `<div style="width:48px;height:4px;background:#b7d52a;margin-bottom:20px"></div>`
-    + `<p style="margin:0 0 4px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#5f762e;font-weight:bold">${escapeHtml(oczConfig.projectName)}</p>`
+    + `<div style="max-width:560px;margin:0 auto;background:#fffdf8">`
+    + `<div style="background:#071c2d;padding:20px 24px;color:#fffdf8;font-size:13px;letter-spacing:.06em;text-transform:uppercase">`
+    + `<strong style="color:#b7d52a">${escapeHtml(oczConfig.projectName)}</strong><br>Moreno Funari <span style="color:#e49385">×</span> AleSeven</div>`
+    + `<div style="padding:8px 24px 28px">`
     + paragraphs.map((p) => `<p style="font-size:16px;line-height:1.6;margin:16px 0">${p}</p>`).join("")
     + `<hr style="border:0;border-top:1px solid #d8dfd6;margin:28px 0 16px">`
     + footer.map((p) => `<p style="font-size:13px;line-height:1.5;color:#5f6d70;margin:8px 0">${p}</p>`).join("")
-    + `</div></body></html>`;
-  const text = [...paragraphs, "—", ...footer].map((p) => p.replace(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g, "$2: $1").replace(/<[^>]+>/g, "")).join("\n\n");
+    + `</div></div></body></html>`;
+  const text = [...paragraphs, "—", ...footer]
+    .map((p) => p.replace(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g, "$2: $1").replace(/<br>/g, "\n").replace(/<[^>]+>/g, "")
+      .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'"))
+    .join("\n\n");
   return { html, text };
 }
 
 function linkLine(session: OczSession) {
   return session.youtubeUrl
-    ? `Il link della diretta: <a href="${escapeHtml(session.youtubeUrl)}" style="color:#071c2d">${escapeHtml(session.youtubeUrl)}</a>`
+    ? button(session.youtubeUrl, "Apri la diretta su YouTube")
     : "Il link della diretta su YouTube ti arriverà con i promemoria, prima dell’inizio.";
 }
 
 function footer(siteUrl: string, cancel: string) {
   return [
-    `Ricevi questa email perché ti sei iscritto all’anteprima gratuita «${escapeHtml(oczConfig.previewTitle)}». È una comunicazione di servizio legata alla tua iscrizione.`,
+    `Ricevi questa email per la tua iscrizione all’anteprima gratuita «${escapeHtml(oczConfig.previewTitle)}». È una comunicazione di servizio legata alla tua iscrizione.`,
     `Vuoi cambiare data? Iscriviti di nuovo con la stessa email scegliendo l’altra data: la nuova scelta sostituisce la precedente.`,
     `Non puoi partecipare? <a href="${escapeHtml(cancel)}" style="color:#071c2d">Annulla l’iscrizione</a>.`,
     `<a href="${escapeHtml(siteUrl + oczConfig.privacy.path)}" style="color:#071c2d">Informativa privacy</a> · Moreno Funari · info@morenofunari.it`,
@@ -173,7 +180,8 @@ export function confirmationEmail({ name, session, siteUrl, cancel }: { name: st
     `la tua iscrizione all’anteprima gratuita <strong>«${escapeHtml(oczConfig.previewTitle)}»</strong> è confermata.`,
     `<strong>${escapeHtml(sessionLabel(session))}</strong> · diretta su YouTube, circa ${session.durationMinutes} minuti.`,
     linkLine(session),
-    "Tieni a portata di mano carta e penna: faremo insieme un breve esercizio di autovalutazione. Le tue risposte restano tue, non le raccogliamo.",
+    `<a href="${escapeHtml(`${siteUrl}${oczPath}/calendario/${session.id}.ics`)}" style="color:#071c2d">Aggiungi la serata al calendario</a>`,
+    "Porta un foglio e una penna: faremo insieme un breve esercizio di autovalutazione su cinque aree della tua vita. Le tue risposte restano tue, non le raccogliamo.",
     "A presto,<br>Moreno e Alessio",
   ], footer(siteUrl, cancel));
   return { subject: `Iscrizione confermata · ${oczConfig.previewTitle}, ${sessionLabel(session)}`, html, text };
@@ -192,3 +200,26 @@ export function reminderEmail({ name, session, kind, siteUrl, cancel }: { name: 
   return { subject: `Promemoria: ${oczConfig.previewTitle} ${when}`, html, text };
 }
 
+
+/**
+ * After the live session: recording and course invitation. DRAFT ONLY, never
+ * sent by the site: reserved to contacts with OCZ_CORSO_CONSENSO = true and to
+ * be loaded in Brevo once privacy and course details are approved.
+ */
+export function followUpEmail({ name, siteUrl, recordingUrl }: { name: string; siteUrl: string; recordingUrl: string | null }): EmailContent {
+  const greeting = name ? `Ciao ${escapeHtml(name)},` : "Ciao,";
+  const { html, text } = layout([
+    greeting,
+    `grazie per aver partecipato a <strong>«${escapeHtml(oczConfig.previewTitle)}»</strong>.`,
+    recordingUrl ? button(recordingUrl, "Rivedi la registrazione") : "La registrazione: [link da inserire, se prevista].",
+    "Se hai fatto l’esercizio, hai già una prima mappa: cinque aree, cinque voti, un’area da cui partire. Tienila a portata di mano.",
+    `Per chi vuole andare più a fondo abbiamo preparato un corso di ${oczConfig.course.durationMinutes} minuti: dalla mappa al primo passo concreto.`,
+    button(`${siteUrl}${oczConfig.course.path}`, "Scopri il corso"),
+    "A presto,<br>Moreno e Alessio",
+  ], [
+    "Ricevi questa email perché hai chiesto di ricevere informazioni sul corso Oltre la Comfort Zone.",
+    "Non vuoi più riceverle? [Link di revoca da definire in Brevo] oppure scrivi a info@morenofunari.it.",
+    `<a href="${escapeHtml(siteUrl + oczConfig.privacy.path)}" style="color:#071c2d">Informativa privacy</a> · Moreno Funari · info@morenofunari.it`,
+  ]);
+  return { subject: `Dopo la diretta · ${oczConfig.previewTitle}`, html, text };
+}

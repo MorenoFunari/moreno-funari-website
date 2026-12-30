@@ -66,26 +66,37 @@ export const oczConfig = {
     areasConfirmed: false,
   },
   course: {
+    path: `${oczPath}/corso`,
+    name: "Oltre la Comfort Zone · il corso",
     durationMinutes: 90,
-    // Price and date are intentionally absent (OCZ-01 §3).
+    /** Not published: placeholders shown as «da definire» only outside production. */
+    price: null as string | null,
+    date: null as string | null,
+    programConfirmed: false,
   },
   recordingAvailable: null as boolean | null,
   hosts: [
     {
       name: "Moreno Funari",
       displayName: "Moreno Funari",
-      role: "Mental Coach",
-      bio: "Accompagna persone bloccate o sotto pressione a rimettere ordine e a trovare il prossimo passo possibile.",
-      confirmed: false,
+      role: "Mental coach",
+      bio: "Lavora con chi è alle prese con blocchi, decisioni rimandate e pressione.",
+      confirmed: true,
     },
     {
       name: "Alessio Micheli",
-      displayName: "Alessio Micheli (AleSeven)",
-      role: "Ruolo da confermare con Alessio",
-      bio: "Presentazione e qualifiche da concordare con Alessio prima della pubblicazione.",
+      displayName: "Alessio Micheli · AleSeven",
+      role: "Consulente della ripartenza",
+      bio: "Da oltre vent’anni accompagna imprenditori e professionisti che devono ripartire.",
       confirmed: false,
     },
   ] satisfies OczHost[],
+  /** AleSeven palette read from aleseven.it (30/12/2026); used only in the co-brand marks. */
+  aleSeven: {
+    name: "AleSeven",
+    url: "https://aleseven.it",
+    colors: { ink: "#3c3c3c", accent: "#e49385", paper: "#f6f3f1" },
+  },
   /** AleSeven logo: only after Alessio's written authorization. */
   aleSevenLogoAuthorized: false,
   reminders: {
@@ -98,6 +109,9 @@ export const oczConfig = {
   signupClosesMinutesBefore: 10,
   privacy: {
     path: `${oczPath}/privacy`,
+    /** Mandatory acknowledgement on the course waiting list (draft, to validate). */
+    courseInterestText:
+      "Voglio ricevere un’email quando aprono le iscrizioni al corso Oltre la Comfort Zone e informazioni sul corso. Posso revocare il consenso quando voglio.",
     status: "bozza" as "bozza" | "approvata",
     /** Mandatory acknowledgement, not a consent (draft, to validate). */
     acknowledgementText:
@@ -112,6 +126,13 @@ export const oczConfig = {
   analytics: {
     campaign: "ocz_anteprime_2027",
     signupEvent: "ocz_signup",
+    events: {
+      signup: "ocz_signup",
+      dateSelect: "ocz_date_select",
+      addToCalendar: "ocz_add_to_calendar",
+      whatsappShare: "ocz_whatsapp_share",
+      courseInterest: "ocz_course_interest",
+    },
   },
 } as const;
 
@@ -122,6 +143,7 @@ export const oczUtmSources = [
   { source: "linkedin_alessio", medium: "social" },
   { source: "newsletter", medium: "email" },
   { source: "gbp", medium: "organic" },
+  { source: "whatsapp", medium: "messaging" },
 ] as const;
 
 export function oczTrackedUrl(source: (typeof oczUtmSources)[number]["source"], content?: string) {
@@ -182,4 +204,86 @@ export function oczPublicationBlockers() {
   }
   if (oczConfig.privacy.status !== "approvata") blockers.push("Informativa e caselle privacy approvate");
   return blockers;
+}
+
+/** Pages exist outside production, and in production only once published. */
+export function oczVisible(env: Record<string, string | undefined> = process.env) {
+  return oczConfig.published || env.VERCEL_ENV !== "production";
+}
+
+const dayFormatter = new Intl.DateTimeFormat("it-IT", { day: "numeric", timeZone: oczConfig.timeZone });
+const monthFormatter = new Intl.DateTimeFormat("it-IT", { month: "long", timeZone: oczConfig.timeZone });
+
+/** «il 1° o il 2 febbraio»: Italian ordinal for the first of the month. */
+export function sessionDaysLabel() {
+  const sessions = oczConfig.sessions as readonly OczSession[];
+  const days = sessions.map((session) => {
+    const day = dayFormatter.format(sessionStart(session));
+    return day === "1" ? "1°" : day;
+  });
+  const months = [...new Set(sessions.map((session) => monthFormatter.format(sessionStart(session))))];
+  const joined = days.length > 1 ? `il ${days.slice(0, -1).join(", il ")} o il ${days[days.length - 1]}` : `il ${days[0]}`;
+  return months.length === 1 ? `${joined} ${months[0]}` : sessions.map((s) => sessionDateLabel(s)).join(" o ");
+}
+
+const siteOrigin = "https://morenofunari.it";
+
+function calendarStamp(date: Date) {
+  return date.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+}
+
+function calendarText(session: OczSession) {
+  const link = session.youtubeUrl ?? "Il link alla diretta arriva via email.";
+  return `${oczConfig.projectName} · anteprima gratuita in diretta su YouTube con Moreno Funari e Alessio Micheli. Porta un foglio e una penna. ${link}`;
+}
+
+export function sessionEnd(session: OczSession) {
+  return new Date(sessionStart(session).getTime() + session.durationMinutes * 60_000);
+}
+
+export function googleCalendarUrl(session: OczSession) {
+  const url = new URL("https://calendar.google.com/calendar/render");
+  url.searchParams.set("action", "TEMPLATE");
+  url.searchParams.set("text", `${oczConfig.previewTitle} · ${oczConfig.projectName}`);
+  url.searchParams.set("dates", `${calendarStamp(sessionStart(session))}/${calendarStamp(sessionEnd(session))}`);
+  url.searchParams.set("details", calendarText(session));
+  url.searchParams.set("location", session.youtubeUrl ?? "YouTube");
+  return url.toString();
+}
+
+function icsEscape(value: string) {
+  return value.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
+}
+
+export function sessionIcs(session: OczSession, now = new Date()) {
+  return [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Moreno Funari//Oltre la Comfort Zone//IT",
+    "CALSCALE:GREGORIAN",
+    "METHOD:PUBLISH",
+    "BEGIN:VEVENT",
+    `UID:${session.id}@morenofunari.it`,
+    `DTSTAMP:${calendarStamp(now)}`,
+    `DTSTART:${calendarStamp(sessionStart(session))}`,
+    `DTEND:${calendarStamp(sessionEnd(session))}`,
+    `SUMMARY:${icsEscape(`${oczConfig.previewTitle} · ${oczConfig.projectName}`)}`,
+    `DESCRIPTION:${icsEscape(calendarText(session))}`,
+    `LOCATION:${icsEscape(session.youtubeUrl ?? "YouTube")}`,
+    `URL:${siteOrigin}${oczPath}`,
+    "BEGIN:VALARM",
+    "TRIGGER:-PT60M",
+    "ACTION:DISPLAY",
+    `DESCRIPTION:${icsEscape(oczConfig.previewTitle)}`,
+    "END:VALARM",
+    "END:VEVENT",
+    "END:VCALENDAR",
+    "",
+  ].join("\r\n");
+}
+
+/** Pre-filled WhatsApp invitation, tracked with utm_source=whatsapp. */
+export function whatsappShareUrl() {
+  const text = `Ho prenotato un posto all’anteprima gratuita «${oczConfig.previewTitle}» di Moreno Funari e Alessio Micheli: 40 minuti in diretta su YouTube per fare il punto su cinque aree della propria vita. Ti va di esserci anche tu? ${oczTrackedUrl("whatsapp", "invito_amico")}`;
+  return `https://wa.me/?text=${encodeURIComponent(text)}`;
 }

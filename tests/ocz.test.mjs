@@ -258,3 +258,91 @@ test('analytics is disabled on preview deployments', () => {
   const load = env => loadSource('src/config/analytics.ts', {}, { process: { env } });
   assert.equal(load({ NEXT_PUBLIC_GA_ENABLED: 'true', NEXT_PUBLIC_DEPLOYMENT_ENV: 'preview' }).analyticsConfig.isConfigured, false);
 });
+
+test('course interest: simulated in preview, live records consent and course list only', async () => {
+  const body = () => ({ email: 'persona@example.com', name: 'Prova', consent: '1', requestId: randomUUID(), startedAt: Date.now() - 5000, website: '' });
+  const pv = provider();
+  const preview = modules({ ...liveEnv, VERCEL_ENV: 'preview' }, pv.fetchImpl).route('ocz-course-interest');
+  assert.equal((await (await post(preview, body())).json()).simulated, true);
+  assert.equal(pv.calls.length, 0);
+
+  const p = provider({ 'persona@example.com': { attributes: {}, listIds: [4] } });
+  const live = modules(liveEnv, p.fetchImpl).route('ocz-course-interest');
+  for (const bad of [{ consent: '' }, { website: 'bot' }, { email: 'x' }]) assert.equal((await post(live, { ...body(), ...bad })).status, 400);
+  assert.equal((await post(live, body())).status, 200);
+  const contact = p.contacts.get('persona@example.com');
+  assert.deepEqual(contact.listIds.sort(), [4, 51]);
+  assert.equal(contact.attributes.OCZ_CORSO_CONSENSO, true);
+  assert.equal(JSON.parse(contact.attributes.OCZ_CORSO_EVIDENZA).source, '/oltre-la-comfort-zone/corso');
+  assert.equal(sends(p.calls).length, 0);
+});
+
+test('course interest never records consent for a blocklisted contact', async () => {
+  const p = provider({ 'persona@example.com': { emailBlacklisted: true, attributes: {}, listIds: [] } });
+  const live = modules(liveEnv, p.fetchImpl).route('ocz-course-interest');
+  assert.equal((await post(live, { email: 'persona@example.com', consent: '1', requestId: randomUUID(), startedAt: Date.now() - 5000 })).status, 200);
+  assert.equal(p.calls.filter(c => c.method !== 'GET').length, 0);
+});
+
+test('calendar: ics and Google links use the configured session times', () => {
+  const { config } = modules({}, null);
+  const session = config.oczSession('anteprima-1');
+  const ics = config.sessionIcs(session, new Date('2026-12-30T10:00:00Z'));
+  assert.match(ics, /DTSTART:20270201T200000Z\r\n/);
+  assert.match(ics, /DTEND:20270201T204000Z\r\n/);
+  assert.match(ics, /BEGIN:VALARM/);
+  const google = new URL(config.googleCalendarUrl(session));
+  assert.equal(google.searchParams.get('dates'), '20270201T200000Z/20270201T204000Z');
+  assert.equal(config.sessionDaysLabel(), 'il 1° o il 2 febbraio');
+});
+
+test('whatsapp invitation carries the tracked landing link, no personal data', () => {
+  const { config } = modules({}, null);
+  const text = decodeURIComponent(new URL(config.whatsappShareUrl()).searchParams.get('text'));
+  assert.match(text, /utm_source=whatsapp&utm_medium=messaging&utm_campaign=ocz_anteprime_2027&utm_content=invito_amico/);
+  assert.deepEqual(config.oczUtmSources.map(s => s.source).join(), 'instagram,threads,linkedin_alessio,newsletter,gbp,whatsapp');
+});
+
+test('GA4 events fire only with Analytics configured and consent granted, without personal data', () => {
+  const events = [];
+  const load = (configured, consent) => loadSource('src/lib/ocz/track.ts', {
+    '@/config/analytics': { analyticsConfig: { isConfigured: configured } },
+    '@/config/ocz': modules({}, null).config,
+    '@/lib/analytics/consent': { readAnalyticsConsent: () => (consent ? { status: consent } : null) },
+  }, { window: { gtag: (...args) => events.push(args) } });
+  assert.equal(load(false, 'granted').trackOcz('signup', { ocz_session: 'anteprima-1' }), false);
+  assert.equal(load(true, 'denied').trackOcz('signup'), false);
+  assert.equal(load(true, null).trackOcz('signup'), false);
+  assert.equal(events.length, 0);
+  const track = load(true, 'granted').trackOcz;
+  for (const [event, name] of [['signup', 'ocz_signup'], ['dateSelect', 'ocz_date_select'], ['addToCalendar', 'ocz_add_to_calendar'], ['whatsappShare', 'ocz_whatsapp_share'], ['courseInterest', 'ocz_course_interest']]) {
+    assert.equal(track(event, { ocz_session: 'anteprima-2' }), true);
+    assert.equal(events.at(-1)[1], name);
+  }
+  for (const [, , params] of events) for (const key of ['email', 'name', 'requestId']) assert(!(key in params));
+});
+
+test('email drafts: co-branded, escaped, follow-up only as a draft with revocation notice', () => {
+  const { core, config } = modules({}, null);
+  const session = config.oczSession('anteprima-2');
+  const confirmation = core.confirmationEmail({ name: 'A & B', session, siteUrl: 'https://morenofunari.it', cancel: 'https://morenofunari.it/x' });
+  assert.match(confirmation.html, /Moreno Funari <span[^>]*>×<\/span> AleSeven/);
+  assert.match(confirmation.html, /calendario\/anteprima-2\.ics/);
+  assert.match(confirmation.text, /Ciao A & B,/);
+  const follow = core.followUpEmail({ name: '', siteUrl: 'https://morenofunari.it', recordingUrl: null });
+  assert.match(follow.html, /oltre-la-comfort-zone\/corso/);
+  assert.match(follow.text, /revoca/);
+  assert(!/€|prezzo/i.test(follow.html));
+});
+
+test('sitemap lists the OCZ pages only once published', async () => {
+  const load = published => loadSource('src/app/sitemap.ts', {
+    '@/config/giovani-atleti': { athletePublicationReady: false, athletePath: '/x' },
+    '@/config/ocz': { oczConfig: { published, course: { path: '/oltre-la-comfort-zone/corso' } }, oczPath: '/oltre-la-comfort-zone' },
+    '@/config/seo': { toAbsoluteUrl: p => 'https://morenofunari.it' + p },
+    '@/lib/blog/blog-content': { getPublishedBlogPosts: async () => [] },
+    '@/lib/blog/blog-date': { editorialDateToIso: x => x },
+  });
+  assert.equal((await load(false).default()).filter(e => e.url.includes('comfort')).length, 0);
+  assert.equal((await load(true).default()).filter(e => e.url.includes('comfort')).length, 2);
+});

@@ -4,12 +4,13 @@ import { notFound } from "next/navigation";
 
 import { Container } from "@/components/ui/container";
 import { legalConfig } from "@/config/legal";
-import { oczConfig, oczPath } from "@/config/ocz";
-import { createPageMetadata } from "@/lib/seo/metadata";
+import { oczConfig, oczPath, oczVisible } from "@/config/ocz";
+import { oczPageMetadata } from "@/lib/ocz/metadata";
 
 import styles from "../page.module.css";
 
-export const metadata: Metadata = createPageMetadata({
+export const metadata: Metadata = oczPageMetadata({
+  imageAlt: "Informativa privacy · Oltre la Comfort Zone",
   title: `Informativa privacy · ${oczConfig.projectName}`,
   description: "Come vengono trattati i dati per l’iscrizione alle anteprime gratuite di Oltre la Comfort Zone.",
   path: oczConfig.privacy.path,
@@ -23,7 +24,7 @@ function Todo({ children }: { children: string }) {
 }
 
 export default function OczPrivacyPage() {
-  if (process.env.VERCEL_ENV === "production" && oczConfig.privacy.status !== "approvata") notFound();
+  if (!oczVisible() || (process.env.VERCEL_ENV === "production" && oczConfig.privacy.status !== "approvata")) notFound();
   const draft = oczConfig.privacy.status !== "approvata";
   return (
     <main className={`${styles.page} ${styles.simplePage}`} id="main-content">
@@ -32,14 +33,14 @@ export default function OczPrivacyPage() {
         <h1>Informativa privacy per le anteprime gratuite</h1>
         {draft ? (
           <p className={styles.draftBanner}>
-            Bozza tecnica da validare: ruoli, basi giuridiche, accordi e testi definitivi non sono ancora approvati.
+            Bozza tecnica da verificare con il consulente: ruoli, trattamento congiunto, basi giuridiche, accordi e testi definitivi non sono ancora approvati.
           </p>
         ) : null}
 
         <h2>1. Chi tratta i dati</h2>
         <p>
-          Titolare del trattamento: {legalConfig.controllerName}, contatto {legalConfig.contactEmail}.{" "}
-          <Todo>ruolo di Alessio Micheli (contitolare, responsabile o nessun accesso ai dati) ed eventuale accordo art. 26 o art. 28 GDPR</Todo>
+          Le anteprime sono organizzate da {legalConfig.controllerName} (contatto {legalConfig.contactEmail}) insieme ad Alessio Micheli (AleSeven).{" "}
+          <Todo>trattamento congiunto da verificare con il consulente: titolarità, eventuale contitolarità art. 26 GDPR con il relativo accordo, accesso di Alessio Micheli ai dati, punto di contatto per gli interessati</Todo>
         </p>
 
         <h2>2. Quali dati</h2>
@@ -47,7 +48,7 @@ export default function OczPrivacyPage() {
           <li>Nome ed email che inserisci nel modulo.</li>
           <li>La data di anteprima scelta e le eventuali modifiche o l’annullamento.</li>
           <li>La data e l’ora dell’iscrizione e la presa visione di questa informativa.</li>
-          <li>Il consenso facoltativo per le informazioni sul corso, se lo dai, con data e testo accettato.</li>
+          <li>Il consenso facoltativo per le informazioni sul corso, se lo dai (nel modulo di iscrizione o nella lista d’attesa del corso), con data e testo accettato.</li>
           <li>Il canale da cui arrivi (parametri UTM del link), se presente.</li>
           <li>Dati tecnici di invio delle email (consegna, apertura o errore) registrati dal fornitore email.</li>
         </ul>

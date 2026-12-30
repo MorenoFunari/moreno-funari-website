@@ -30,7 +30,7 @@ const staticRoutes = [
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const posts = await getPublishedBlogPosts();
   const routes: string[] = athletePublicationReady ? [...staticRoutes, athletePath] : [...staticRoutes];
-  if (oczConfig.published) routes.push(oczPath);
+  if (oczConfig.published) routes.push(oczPath, oczConfig.course.path);
   const staticEntries = routes.map((route) => ({
     url: toAbsoluteUrl(route === "" ? "/" : route),
   }));

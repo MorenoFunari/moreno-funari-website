@@ -50,6 +50,7 @@ test('sitemap publication switch includes the route only when approved, without 
       module: sitemapModule, exports: sitemapModule.exports,
       require: id => {
         if (id === '@/config/giovani-atleti') return { athletePublicationReady: ready, athletePath: '/coaching/mental-coach-giovani-atleti' };
+        if (id === '@/config/ocz') return { oczConfig: { published: false, course: { path: '/oltre-la-comfort-zone/corso' } }, oczPath: '/oltre-la-comfort-zone' };
         if (id === '@/config/seo') return { toAbsoluteUrl: p => 'https://morenofunari.it' + p };
         if (id === '@/lib/blog/blog-content') return { getPublishedBlogPosts: async () => [] };
         if (id === '@/lib/blog/blog-date') return { editorialDateToIso: x => x };
@@ -59,6 +60,7 @@ test('sitemap publication switch includes the route only when approved, without 
     const urls = (await sitemapModule.exports.default()).map(x => x.url);
     assert.equal(urls.includes('https://morenofunari.it/coaching/mental-coach-giovani-atleti'), ready);
     assert.ok(urls.includes('https://morenofunari.it/percorsi'));
+    assert.ok(!urls.some(url => url.includes('/oltre-la-comfort-zone')));
   }
   const robots = readFileSync(new URL('../src/app/robots.ts', import.meta.url), 'utf8');
   assert.match(robots, /userAgent: "\*"/); assert.match(robots, /allow: "\/"/);

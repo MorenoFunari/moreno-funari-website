@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { Container } from "@/components/ui/container";
-import { oczConfig, oczPath, type OczSession } from "@/config/ocz";
+import { oczConfig, oczPath, oczVisible, type OczSession } from "@/config/ocz";
 import { createPageMetadata } from "@/lib/seo/metadata";
 
 import styles from "../page.module.css";
@@ -16,7 +16,7 @@ export const metadata: Metadata = createPageMetadata({
 });
 
 export default function OczCancelPage() {
-  if (process.env.VERCEL_ENV === "production" && !oczConfig.published) notFound();
+  if (!oczVisible()) notFound();
   const sessions = (oczConfig.sessions as readonly OczSession[]).map((session) => ({ id: session.id, name: session.name }));
   return (
     <main className={`${styles.page} ${styles.simplePage}`} id="main-content">
