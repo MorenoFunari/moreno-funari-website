@@ -8,7 +8,6 @@ import { oczConfig, oczPath, oczVisible } from "@/config/ocz";
 import { oczPageMetadata } from "@/lib/ocz/metadata";
 
 import styles from "../page.module.css";
-import { CoBrandBar } from "../co-brand";
 
 export const metadata: Metadata = oczPageMetadata({
   imageAlt: "Informativa privacy · Oltre la Comfort Zone",
@@ -29,7 +28,6 @@ export default function OczPrivacyPage() {
   const draft = oczConfig.privacy.status !== "approvata";
   return (
     <main className={`${styles.page} ${styles.simplePage}`} id="main-content">
-      <CoBrandBar showPending={process.env.VERCEL_ENV !== "production"} />
       <Container className={styles.narrow}>
         <p className={styles.kicker}>{oczConfig.projectName}</p>
         <h1>Informativa privacy per le anteprime gratuite</h1>

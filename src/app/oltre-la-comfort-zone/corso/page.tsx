@@ -11,7 +11,7 @@ import { oczPageMetadata } from "@/lib/ocz/metadata";
 
 import Image from "next/image";
 
-import { CoBrandBar, HostCards, Pending, PhotoCredit } from "../co-brand";
+import { HostCards, Pending, PhotoCredit } from "../co-brand";
 import styles from "../page.module.css";
 import { CourseInterestForm } from "./course-interest-form";
 
@@ -42,7 +42,6 @@ export default function OczCoursePage() {
   return (
     <main className={styles.page} id="main-content">
       <JsonLd data={oczCourseJsonLd()} />
-      <CoBrandBar showPending={showPending} />
       <section className={`${styles.courseHero} ${styles.photoHero}`} aria-labelledby="ocz-course-title">
         <div className={styles.heroImage}>
           <Image alt={oczConfig.images.course.alt} fill priority sizes="100vw" src={oczConfig.images.course.src} />

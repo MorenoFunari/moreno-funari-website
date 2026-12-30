@@ -1,7 +1,10 @@
 import Image from "next/image";
+import Link from "next/link";
 
+import { AnalyticsPreferencesButton } from "@/components/analytics/analytics-preferences-button";
 import { Container } from "@/components/ui/container";
-import { oczConfig, type OczHost, type OczImage } from "@/config/ocz";
+import { oczConfig, oczPath, type OczHost, type OczImage } from "@/config/ocz";
+import { siteConfig } from "@/config/site";
 
 import styles from "./page.module.css";
 
@@ -38,16 +41,61 @@ export function BrandPair({ size = "medium" }: { size?: "medium" | "small" }) {
 
 export function CoBrandBar({ showPending }: { showPending: boolean }) {
   return (
-    <div className={styles.coBrand}>
+    <header className={styles.coBrand}>
       <Container className={styles.coBrandInner}>
-        <BrandPair />
+        <Link className={styles.coBrandHome} href={oczPath} aria-label={`${oczConfig.projectName}, pagina principale`}>
+          <BrandPair />
+        </Link>
         <p className={styles.coBrandText}>
           <strong>{oczConfig.projectName}</strong>
           <span>Un progetto di Moreno Funari e Alessio Micheli · AleSeven</span>
           <Pending show={showPending && !oczConfig.aleSevenLogoAuthorized}>logo AleSeven ufficiale, uso da confermare con Alessio</Pending>
         </p>
       </Container>
-    </div>
+    </header>
+  );
+}
+
+/** OCZ footer: only the links of the path, its privacy and cancellation, plus the site's legal duties. */
+export function OczFooter() {
+  const year = new Date().getFullYear();
+  const links = [
+    { href: oczPath, label: "Anteprima gratuita" },
+    { href: oczConfig.course.path, label: "Il corso" },
+    { href: oczConfig.privacy.path, label: "Privacy delle anteprime" },
+    { href: `${oczPath}/annulla`, label: "Annulla l’iscrizione" },
+  ];
+  return (
+    <footer className={styles.oczFooter}>
+      <Container className={styles.oczFooterInner}>
+        <p className={styles.oczFooterName}>
+          <strong>{oczConfig.projectName}</strong>
+          <span>Un progetto di Moreno Funari e Alessio Micheli · AleSeven</span>
+        </p>
+        <nav aria-label={`Percorso ${oczConfig.projectName}`}>
+          <ul className={styles.oczFooterLinks}>
+            {links.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href}>{link.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div className={styles.oczFooterLegal}>
+          <p>© {year} Moreno Funari · P.IVA {siteConfig.vatNumber}</p>
+          <ul>
+            {siteConfig.legalNavigation.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href}>{item.label}</Link>
+              </li>
+            ))}
+            <li>
+              <AnalyticsPreferencesButton className={styles.oczFooterButton} />
+            </li>
+          </ul>
+        </div>
+      </Container>
+    </footer>
   );
 }
 

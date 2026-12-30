@@ -13,7 +13,7 @@ import { signupMode } from "@/lib/ocz/core";
 import { oczPageMetadata } from "@/lib/ocz/metadata";
 import { oczEventsJsonLd } from "@/lib/ocz/structured-data";
 
-import { CoBrandBar, HostCards, Pending, PhotoCredit } from "./co-brand";
+import { HostCards, Pending, PhotoCredit } from "./co-brand";
 import { OczSignupForm } from "./ocz-signup-form";
 import styles from "./page.module.css";
 
@@ -91,8 +91,6 @@ export default function OczPage() {
           </Container>
         </div>
       ) : null}
-
-      <CoBrandBar showPending={showPending} />
 
       <section className={styles.hero} aria-labelledby="ocz-title">
         <div className={styles.heroImage}>

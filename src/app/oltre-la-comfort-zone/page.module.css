@@ -1,10 +1,15 @@
 /* OCZ-01 · co-branded section: Moreno Funari palette (night blue, lime, ivory)
    with AleSeven's coral used only in the co-brand marks and Alessio's card. */
-.page {
+.page,
+.coBrand,
+.oczFooter {
   --ale-ink: #3c3c3c;
   --ale-accent: #e49385;
   --ale-paper: #f6f3f1;
   --ocz-serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+}
+
+.page {
   overflow-x: clip;
   background: var(--color-background);
   color: var(--color-text);
@@ -37,6 +42,16 @@
 .coBrand {
   border-bottom: 1px solid var(--color-border);
   background: var(--ale-paper);
+}
+
+.coBrandHome {
+  border-radius: var(--radius-md);
+  text-decoration: none;
+}
+
+.coBrandHome:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
 }
 
 .coBrandInner {
@@ -935,11 +950,7 @@
 
 /* Secondary pages ----------------------------------------------------------- */
 .simplePage {
-  padding: 0 0 var(--section-space);
-}
-
-.simplePage > :not(.coBrand) {
-  margin-top: var(--section-space);
+  padding: var(--section-space) 0;
 }
 
 .simplePage h1 {
@@ -1040,4 +1051,91 @@
 .previewBar summary {
   cursor: pointer;
   font-weight: var(--font-weight-semibold);
+}
+
+/* OCZ footer: path links and the site's legal duties only ------------------ */
+.oczFooter {
+  background: var(--color-primary);
+  color: var(--color-text-on-dark-muted);
+  font-size: var(--font-size-body-sm);
+}
+
+.oczFooterInner {
+  display: grid;
+  gap: var(--space-lg);
+  padding-block: var(--space-2xl) var(--space-xl);
+}
+
+.oczFooterName {
+  display: grid;
+  gap: var(--space-2xs);
+  margin: 0;
+}
+
+.oczFooterName strong {
+  color: var(--color-text-on-dark);
+  font-size: 1.05rem;
+}
+
+.oczFooterName span {
+  font-family: var(--ocz-serif);
+  font-style: italic;
+}
+
+.oczFooterLinks,
+.oczFooterLegal ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs) var(--space-lg);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.oczFooterLinks a,
+.oczFooterLegal a,
+.oczFooterButton {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--color-text-on-dark);
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgb(183 213 42 / 60%);
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.oczFooterLinks a {
+  font-weight: var(--font-weight-semibold);
+}
+
+.oczFooterLinks a:hover,
+.oczFooterLegal a:hover,
+.oczFooterButton:hover {
+  text-decoration-color: var(--color-accent);
+}
+
+.oczFooterLinks a:focus-visible,
+.oczFooterLegal a:focus-visible,
+.oczFooterButton:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.oczFooterLegal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-xl);
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid rgb(255 253 248 / 14%);
+  padding-top: var(--space-md);
+}
+
+.oczFooterLegal p {
+  margin: 0;
 }

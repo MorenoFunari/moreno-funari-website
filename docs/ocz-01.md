@@ -131,6 +131,18 @@ L'invito WhatsApp della pagina di ringraziamento usa `utm_content=invito_amico`.
 | Hero, sentiero nella nebbia | `sentiero-nebbia.jpg` | Jakub Hałun | [File:20200809 Ścieżka rowerowa nad Wisłą w Krakowie, w porannej mgle 0610 3487.jpg](https://commons.wikimedia.org/wiki/File:20200809_%C5%9Acie%C5%BCka_rowerowa_nad_Wis%C5%82%C4%85_w_Krakowie,_w_porannej_mgle_0610_3487.jpg) |
 | Corso, sentiero verso l'alba | `sentiero-alba.jpg` | Diego Delso | [File:Hochries, Alpes del Chiemgau, Alemania, 2024-10-19, DD 34-36 HDR.jpg](https://commons.wikimedia.org/wiki/File:Hochries,_Alpes_del_Chiemgau,_Alemania,_2024-10-19,_DD_34-36_HDR.jpg) |
 
+**Sostituzione prevista (31/12/2026, da completare).** Le foto Wikimedia vanno sostituite con immagini utilizzabili commercialmente senza attribuzione. Scelte da ISO Republic, licenza CC0 («free for personal and commercial use… without purchase, permission, or giving attribution», https://isorepublic.com/license/), verificata sulla pagina di ciascuna foto («CC0. No attribution.»):
+
+| Uso | Foto | Pagina | Dimensioni originali |
+|---|---|---|---|
+| Hero landing e ringraziamento | Misty Landscape | https://isorepublic.com/photo/misty-landscape/ | 5000 × 3333 |
+| Hero corso | Winding Road Forest | https://isorepublic.com/photo/winding-road-forest/ | 4460 × 2973 |
+| Alternativa | Morning Mist | https://isorepublic.com/photo/morning-mist/ | 5026 × 3353 |
+
+Il download automatico dei file originali non è stato eseguito. Dopo la sostituzione, il credito visibile va rimosso; fonte, licenza e data di download restano in questa tabella. Unsplash, Pexels e StockSnap rispondono con una verifica anti-bot, che non è stata aggirata.
+
+**Testata e footer.** Le pagine sotto `/oltre-la-comfort-zone` non mostrano l'header, il menu e il footer standard del sito (`SiteChromeGate` in `src/components/layout/site-shell.tsx`, attivo solo finché `oczVisible()`). Al loro posto: la testata co-brand (`layout.tsx`), con i loghi che riportano alla landing, e un footer con anteprima, corso, privacy delle anteprime, annullamento, Privacy e Cookie Policy del sito, P.IVA e preferenze cookie.
+
 Le immagini di condivisione social non usano foto: mostrano i due loghi a pari dimensione.
 
 **Relatori.** Sono presentati in ordine alfabetico, con riquadri foto identici. La foto di Alessio resta vuota finché non arriva un ritratto reale e autorizzato: verticale 4:5, almeno 1200 × 1500 px, non ritoccato con AI. Le foto presenti su aleseven.it non sono usate, perché manca un'autorizzazione all'uso.

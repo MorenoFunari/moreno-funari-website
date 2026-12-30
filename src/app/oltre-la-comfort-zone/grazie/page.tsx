@@ -7,7 +7,7 @@ import { googleCalendarUrl, oczConfig, oczPath, oczSession, oczVisible, sessionL
 import { oczPageMetadata } from "@/lib/ocz/metadata";
 
 import Image from "next/image";
-import { CoBrandBar, PhotoCredit } from "../co-brand";
+import { PhotoCredit } from "../co-brand";
 import styles from "../page.module.css";
 import { ThanksActions } from "./thanks-actions";
 
@@ -33,11 +33,9 @@ export default async function OczThanksPage({ searchParams }: Props) {
   const params = await searchParams;
   const session = typeof params.data === "string" ? oczSession(params.data) : undefined;
   const simulated = params.simulata === "1";
-  const showPending = process.env.VERCEL_ENV !== "production";
 
   return (
     <main className={styles.page} id="main-content">
-      <CoBrandBar showPending={showPending} />
       <section className={`${styles.thanksHero} ${styles.photoHero}`}>
         <div className={styles.heroImage}>
           <Image alt="" fill priority sizes="100vw" src={oczConfig.images.hero.src} />
