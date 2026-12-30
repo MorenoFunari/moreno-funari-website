@@ -6,7 +6,8 @@ import { Container } from "@/components/ui/container";
 import { googleCalendarUrl, oczConfig, oczPath, oczSession, oczVisible, sessionLabel, whatsappShareUrl } from "@/config/ocz";
 import { oczPageMetadata } from "@/lib/ocz/metadata";
 
-import { CoBrandBar } from "../co-brand";
+import Image from "next/image";
+import { CoBrandBar, PhotoCredit } from "../co-brand";
 import styles from "../page.module.css";
 import { ThanksActions } from "./thanks-actions";
 
@@ -37,8 +38,12 @@ export default async function OczThanksPage({ searchParams }: Props) {
   return (
     <main className={styles.page} id="main-content">
       <CoBrandBar showPending={showPending} />
-      <section className={styles.thanksHero}>
-        <Container className={styles.narrow}>
+      <section className={`${styles.thanksHero} ${styles.photoHero}`}>
+        <div className={styles.heroImage}>
+          <Image alt="" fill priority sizes="100vw" src={oczConfig.images.hero.src} />
+        </div>
+        <Container className={styles.heroInner}>
+          <div className={styles.heroCopy}>
           <p className={styles.eyebrow}>{oczConfig.projectName}</p>
           <h1>{simulated ? "Iscrizione simulata" : params.cambio === "1" ? "Serata aggiornata" : <>Ti aspettiamo <span>in diretta</span></>}</h1>
           {session ? (
@@ -51,6 +56,8 @@ export default async function OczThanksPage({ searchParams }: Props) {
           {simulated ? (
             <p className={styles.simulatedDark}>Questa è una prova: nessun dato è stato salvato e nessuna email è stata inviata.</p>
           ) : null}
+          </div>
+          <PhotoCredit className={styles.heroCredit} image={oczConfig.images.hero} />
         </Container>
       </section>
       <section className={styles.section}>

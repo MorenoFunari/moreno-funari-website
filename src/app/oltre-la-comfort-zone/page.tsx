@@ -66,9 +66,6 @@ const faqs: { q: string; a: string; link?: { href: string; label: string } }[] =
   { q: "Riceverò email commerciali?", a: "Solo se spunti la casella facoltativa sul corso. Altrimenti ricevi soltanto conferma e promemoria." },
 ];
 
-/** Decorative «map»: five satisfaction bars, no real data. */
-const mapBars = [72, 38, 84, 55, 46];
-
 export default function OczPage() {
   if (!oczVisible()) notFound();
   const showPending = !isProduction;
@@ -101,7 +98,7 @@ export default function OczPage() {
         <div className={styles.heroImage}>
           <Image alt={hero.alt} fill priority sizes="100vw" src={hero.src} />
         </div>
-        <Container className={styles.heroGrid}>
+        <Container className={styles.heroInner}>
           <div className={styles.heroCopy}>
             <p className={styles.eyebrow}>Anteprima gratuita · In diretta su YouTube</p>
             <h1 id="ocz-title">
@@ -110,20 +107,11 @@ export default function OczPage() {
             <p className={styles.lead}>
               Sai che qualcosa deve cambiare. Non sai da dove partire. In 40 minuti fai il punto su cinque aree della tua vita e scegli la prima da muovere.
             </p>
-            <a className={styles.heroCta} href="#iscrizione">Prenota il tuo posto gratis</a>
-            <p className={styles.heroMeta}>Due serate, scegli tu · 40 minuti · Porta un foglio e una penna</p>
+            <div className={styles.heroAction}>
+              <a className={styles.heroCta} href="#iscrizione">Prenota il tuo posto gratis</a>
+              <p className={styles.heroMeta}>Due serate, scegli tu · 40 minuti · Porta un foglio e una penna</p>
+            </div>
           </div>
-          <div className={styles.mapCard} aria-hidden="true">
-            <span className={styles.mapTitle}>La tua mappa</span>
-            {mapBars.map((value, index) => (
-              <span className={styles.mapRow} key={index}>
-                <span className={styles.mapLabel}>{index + 1}</span>
-                <span className={styles.mapTrack}><span style={{ width: `${value}%` }} /></span>
-              </span>
-            ))}
-          </div>
-        </Container>
-        <Container>
           <PhotoCredit className={styles.heroCredit} image={hero} />
         </Container>
       </section>

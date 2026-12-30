@@ -123,7 +123,7 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding: clamp(var(--space-2xl), 8vw, 7rem) 0 var(--space-lg);
+  padding: clamp(var(--space-2xl), 6vw, var(--space-3xl)) 0 var(--space-md);
   background: var(--color-primary);
   color: var(--color-text-on-dark);
 }
@@ -143,24 +143,32 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgb(7 28 45 / 94%) 0%, rgb(7 28 45 / 82%) 45%, rgb(7 28 45 / 30%) 100%);
+  background:
+    linear-gradient(90deg, rgb(7 28 45 / 95%) 0%, rgb(7 28 45 / 86%) 38%, rgb(7 28 45 / 42%) 72%, rgb(7 28 45 / 28%) 100%),
+    linear-gradient(0deg, rgb(7 28 45 / 55%) 0%, transparent 30%);
 }
 
-.heroGrid {
+.heroInner {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
-  gap: var(--space-2xl);
-  align-items: end;
+  gap: clamp(var(--space-2xl), 6vw, var(--space-4xl));
 }
 
 .heroCopy {
   display: grid;
   gap: var(--space-lg);
   justify-items: start;
+  max-width: 40rem;
+}
+
+.heroAction {
+  display: grid;
+  gap: var(--space-sm);
+  justify-items: start;
+  margin-top: var(--space-sm);
 }
 
 .heroCredit {
-  margin-top: var(--space-2xl);
+  justify-self: end;
   text-align: right;
 }
 
@@ -188,7 +196,7 @@
 .courseHero h1 {
   margin: 0;
   color: inherit;
-  font-size: clamp(3.2rem, 10vw, 7.25rem);
+  font-size: clamp(3.2rem, 9vw, 6.25rem);
   line-height: 0.92;
   letter-spacing: -0.035em;
 }
@@ -235,60 +243,9 @@
 }
 
 .heroMeta {
-  margin: calc(var(--space-sm) * -1) 0 0;
+  margin: 0;
   color: var(--color-text-on-dark-subtle, var(--color-text-on-dark-muted));
   font-size: var(--font-size-body-sm);
-}
-
-.mapCard {
-  justify-self: end;
-  display: grid;
-  gap: 0.45rem;
-  width: 13.5rem;
-  border-radius: var(--radius-lg);
-  padding: var(--space-md);
-  background: var(--color-surface);
-  color: var(--color-primary);
-  box-shadow: var(--shadow-elevated);
-}
-
-.mapTitle {
-  margin-bottom: 0.2rem;
-  font-size: 0.72rem;
-  font-weight: var(--font-weight-bold);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.mapRow {
-  display: grid;
-  grid-template-columns: 1rem minmax(0, 1fr);
-  gap: 0.5rem;
-  align-items: center;
-}
-
-.mapLabel {
-  color: var(--color-text-muted);
-  font-size: 0.72rem;
-  font-weight: var(--font-weight-bold);
-}
-
-.mapTrack {
-  overflow: hidden;
-  height: 0.5rem;
-  border-radius: var(--radius-pill);
-  background: var(--color-background-alt);
-}
-
-.mapTrack span {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: var(--color-primary);
-}
-
-.mapRow:nth-of-type(3) .mapTrack span {
-  background: var(--color-accent-strong);
 }
 
 /* Sections ----------------------------------------------------------------- */
@@ -866,9 +823,14 @@
   color: var(--color-text-on-dark);
 }
 
+.thanksHero.photoHero,
+.courseHero.photoHero {
+  padding-bottom: var(--space-md);
+}
+
 .thanksHero h1,
 .courseHero h1 {
-  margin: var(--space-md) 0;
+  margin: 0;
   font-size: clamp(2.6rem, 8vw, 5.5rem);
 }
 
@@ -973,7 +935,11 @@
 
 /* Secondary pages ----------------------------------------------------------- */
 .simplePage {
-  padding: var(--section-space) 0;
+  padding: 0 0 var(--section-space);
+}
+
+.simplePage > :not(.coBrand) {
+  margin-top: var(--section-space);
 }
 
 .simplePage h1 {
@@ -1029,18 +995,12 @@
 
 /* Responsive --------------------------------------------------------------- */
 @media (max-width: 900px) {
-  .heroGrid,
   .whyGrid {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .heroImage::after {
     background: linear-gradient(180deg, rgb(7 28 45 / 80%) 0%, rgb(7 28 45 / 92%) 100%);
-  }
-
-  .mapCard {
-    justify-self: start;
-    width: 12rem;
   }
 }
 
@@ -1059,10 +1019,6 @@
   .brandTile {
     width: 4.5rem;
     height: 4.5rem;
-  }
-
-  .mapCard {
-    display: none;
   }
 }
 

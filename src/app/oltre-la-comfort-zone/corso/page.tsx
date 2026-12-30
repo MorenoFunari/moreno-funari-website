@@ -47,7 +47,8 @@ export default function OczCoursePage() {
         <div className={styles.heroImage}>
           <Image alt={oczConfig.images.course.alt} fill priority sizes="100vw" src={oczConfig.images.course.src} />
         </div>
-        <Container className={styles.narrowWide}>
+        <Container className={styles.heroInner}>
+          <div className={styles.heroCopy}>
           <p className={styles.eyebrow}>{oczConfig.projectName} · il corso</p>
           <h1 id="ocz-course-title">Dalla mappa <span>al primo passo</span></h1>
           <p className={styles.lead}>
@@ -59,8 +60,7 @@ export default function OczCoursePage() {
             {showPending && !oczConfig.course.date ? <li className={styles.factPending}>Data: da definire</li> : null}
             {showPending ? <li className={styles.factPending}>Prezzo: da definire, non pubblicato</li> : null}
           </ul>
-        </Container>
-        <Container>
+          </div>
           <PhotoCredit className={styles.heroCredit} image={oczConfig.images.course} />
         </Container>
       </section>
